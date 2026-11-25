@@ -5,7 +5,7 @@ title: "Structural Non-Identifiability and Public Catalogue Calibration Bounds i
 version: "1.0.0"
 date-released: "2026-11-24"
 license: Apache-2.0
-repository-code: "https://github.com/wseltd/leo-drag-identifiability"
+repository-code: "https://github.com/wseltd/waynestark-leo-drag-identifiability"
 authors:
   - family-names: "Aydogan"
     given-names: "Onur A. W."

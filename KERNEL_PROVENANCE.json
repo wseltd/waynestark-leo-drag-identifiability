@@ -1,6 +1,6 @@
 {
   "schema": "waynestark-shared-kernel-provenance/1",
-  "repository": "leo-drag-identifiability",
+  "repository": "waynestark-leo-drag-identifiability",
   "paper": "Paper II: Structural Non-Identifiability and Public Catalogue Calibration Bounds",
   "release_version": "1.0.0",
   "shared_library_name": "thermosphere_consequence",

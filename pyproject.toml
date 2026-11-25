@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "leo-drag-identifiability"
+name = "waynestark-leo-drag-identifiability"
 version = "1.0.0"
 description = "Standalone reproducibility package for Paper II: Structural Non-Identifiability and Public Catalogue Calibration Bounds in Post-Deployment Low-Earth-Orbit Drag Reconstruction"
 readme = "README.md"
@@ -33,7 +33,7 @@ dependencies = [
 test = ["pytest>=8.0"]
 
 [project.urls]
-Repository = "https://github.com/wseltd/leo-drag-identifiability"
+Repository = "https://github.com/wseltd/waynestark-leo-drag-identifiability"
 
 [tool.setuptools.packages.find]
 where = ["src"]

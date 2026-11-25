@@ -1,4 +1,4 @@
-"""Standalone unit & verification tests for leo-drag-identifiability (Paper II)."""
+"""Standalone unit & verification tests for waynestark-leo-drag-identifiability (Paper II)."""
 from __future__ import annotations
 
 import json

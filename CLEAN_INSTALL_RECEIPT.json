@@ -1,6 +1,6 @@
 {
   "schema": "waynestark-standalone-clean-install-receipt/1",
-  "repository": "leo-drag-identifiability",
+  "repository": "waynestark-leo-drag-identifiability",
   "release_version": "1.0.0",
   "status": "PASS",
   "non_git_extraction_verified": true,

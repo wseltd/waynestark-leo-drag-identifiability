@@ -1,4 +1,4 @@
-# leo-drag-identifiability
+# waynestark-leo-drag-identifiability
 
 Standalone open-source reproducibility repository for **Paper II**:
 

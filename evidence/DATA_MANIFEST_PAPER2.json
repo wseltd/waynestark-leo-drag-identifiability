@@ -1,5 +1,5 @@
 {
-  "schema": "leo-drag-identifiability-raw-data-manifest/1",
+  "schema": "waynestark-leo-drag-identifiability-raw-data-manifest/1",
   "generated_utc": "2026-08-16T21:10:17.913883+00:00",
   "source_full_manifest_sha256": "45f8c2909aece82f9bf5916b28b7198eaf2f8d9036a809ef5d3f8bb08eb59798",
   "raw_root": "data/raw",

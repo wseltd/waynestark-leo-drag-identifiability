@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Independent standalone verification runner for leo-drag-identifiability (Paper II, v1.0.0)."""
+"""Independent standalone verification runner for waynestark-leo-drag-identifiability (Paper II, v1.0.0)."""
 from __future__ import annotations
 
 import hashlib
