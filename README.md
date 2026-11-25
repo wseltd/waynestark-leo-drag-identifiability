@@ -9,7 +9,7 @@ Standalone open-source reproducibility repository for **Paper II**:
 ## Scope
 This repository isolates the inverse-problem, cross-validation, and orbital-mechanics methodology of Paper II (general to post-deployment LEO drag calibration, illustrated on the February 2022 COSPAR 2022-010 case study):
 - Compiled manuscript PDF and LaTeX source (`paper/Paper2_Structural_Non_Identifiability_and_Catalogue_Bounds.pdf`, `paper/main.tex`, `paper/main.bbl`).
-- Shared Apache-2.0 propagation, calibration, and identifiability library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `02ee76091d28`).
+- Shared Apache-2.0 propagation, calibration, and identifiability library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `3c412fd1c724`).
 - Deterministic diagnostic & calibration scripts (`scripts/`).
 - Frozen derived scientific evidence (`evidence/`), preserving archived numerical records and SHA-256 hashes untouched.
 - Independent offline + live verification suite (`verify_all_claims.py`, `tests/test_standalone_paper2.py`) and clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
