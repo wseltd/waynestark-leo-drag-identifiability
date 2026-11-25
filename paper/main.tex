@@ -1,0 +1,421 @@
+\pdfoutput=1
+\documentclass[12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[margin=1in]{geometry}
+\linespread{1.15}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage{natbib}
+\usepackage[hyphens]{url}
+\Urlmuskip=0mu plus 1mu\relax
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+
+\title{Structural Non-Identifiability and Public Catalogue Calibration Bounds in Post-Deployment Low-Earth-Orbit Drag Reconstruction}
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+\date{24 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reconstructing spacecraft drag parameters or storm-time density scales from post-deployment low-Earth-orbit decay dates poses an ill-posed inverse problem whenever insertion states, attitudes and object classes are unmeasured or mixed. Examining the February 2022 Starlink Group~4-7 deployment (COSPAR 2022-010), we apply structural identifiability and cross-validation theory to shared-state scalar drag inversions and diagnose numerical phase, epoch and restricted per-object catalogue bounds. Reciprocal scaling $(k,\gamma)\mapsto(ck,\gamma/c)$ leaves trajectories and decay times invariant, bounding the joint information matrix to rank at most one and restricting inference to the dimensional product $k\,C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$). Unweighted least-squares fitting across $N$ shared-state decay dates predicts the attainable training mean, yielding zero out-of-sample skill relative to the training-mean predictor and locking the leave-one-out to in-sample root-mean-square error ratio to $N/(N-1)=10/9\approx1.111$ ($4.500\unit{d}$ versus $4.050\unit{d}$). Deterministic uncached NRLMSISE-00 refits ($0.023764\unit{m^2\,kg^{-1}}$, versus $0.023745$ cached and $0.024602$ epoch-aligned) paired with 20-period drag-free $J_2$ controls show that the fitted spread moves from $44.29\,\%$ under the fixed-Keplerian convention to $15.85\,\%$ in $\nu$ ($16.40\,\%$ in $\omega$; $11.34\unit{km}$ mean perigee spread) under energy-only matching and to a conditional $0.23\,\%$ refit spread for the eight-day target when the four initial states ($0\degree$--$270\degree$) are taken from one drag-free $J_2$ orbit (finite-arc drag and terminal crossing remain unseparated without a stationary-density control). Four of ten decayed objects are Falcon~9 debris, and five converged per-object payload fits ($0.046325$--$0.211038\unit{m^2\,kg^{-1}}$, with 2022-010Q failing its 61-point $[0.004,0.5]\unit{m^2\,kg^{-1}}$ grid) bracket the nominal $30\degree$ proxy ($0.093728\unit{m^2\,kg^{-1}}$) and yield disjoint $\pm0.5\unit{d}$ tolerance intervals across payload pairs (e.g., 2022-010B $[0.0393,0.0565]$ versus 2022-010C $\ge0.1314\unit{m^2\,kg^{-1}}$), while full-population leave-one-out cross-validation retaining 2022-010Q yields negative skill on all six payloads ($-0.8833$) and all ten objects ($-0.3912$).
+\end{abstract}
+
+\noindent\textbf{Keywords:} structural non-identifiability, inverse orbital decay, ballistic coefficient calibration, satellite catalogue censoring, Starlink Group 4-7, leave-one-out cross-validation
+
+\section{Introduction}
+\label{sec:intro}
+
+When low-Earth-orbit satellites decay rapidly after deployment without publicly released telemetry, investigators frequently turn to public satellite-catalogue (SATCAT) re-entry dates to calibrate effective inverse ballistic coefficients or to infer storm-time thermospheric density scaling. Yet an inverse calculation can only estimate quantities separated by its forward observation operator, and its numerical point estimate inherits every selection bias, clock convention, object-class mixture and unmeasured initial-state assumption in the pipeline. Treating a fitted scalar drag coefficient from post-deployment decay dates as an empirical measurement of spacecraft aerodynamics risks confounding structural degeneracy and orbital-element conventions with physical constraint.
+
+The February 2022 Starlink Group~4-7 deployment (COSPAR launch designator 2022-010) provides an instructive adverse case study for dissecting these inverse-problem pitfalls. Of forty-nine spacecraft released into an elliptical staging orbit near $210\unit{km}$ perigee during the 3--4~February geomagnetic storm, thirty-eight re-entered and thirty-two were never tracked in the public catalogue. The recorded launch outcome motivates an orbital sensitivity calculation but does not specify the histories needed to reconstruct individual losses \citep{guarnieri2025}. In an initial shared-state calibration within our research archive, fitting one scalar drag parameter across ten catalogued storm-window decay dates from the planned insertion state through NRLMSISE-00 returned $0.023745\unit{m^2\,kg^{-1}}$, close to the legacy edge-on proxy value ($0.011572\unit{m^2\,kg^{-1}}$; $0.013482\unit{m^2\,kg^{-1}}$ after kinetic visibility repair in Companion Paper~III) and far below the nominal $30\degree$-pitch proxy ($0.093728\unit{m^2\,kg^{-1}}$).
+
+In this second article of a three-paper portfolio, we establish why such shared-state inversions neither isolate spacecraft drag nor exclude the nominal proxy, providing an explicit methodological protocol for post-deployment anomaly studies. Companion Paper~I addresses the forward problem: MSIS and WAM-IPE thermospheric responses across baseline operators and paired quiet-versus-storm threshold-crossing trajectories. Companion Paper~III formulates the microscopic species-resolved free-molecular forces, exact kinetic cavity shadowing and surface-scattering sensitivities of the eight-facet proxy. Here we isolate the inverse calibration problem across three specific questions. First, how do established principles of local structural identifiability and intercept-only cross-validation specialise to shared-state orbital decay, and what misinterpretations of covariance and leave-one-out error do they prevent? Second, what physical mechanisms drive the large apparent sensitivity to initial orbital phase in oblate-Earth ($J_2$) propagations, and how do clock alignment, coupled release-epoch shifts and ensemble parameter uncertainties behave when evaluated deterministically? Third, how do SATCAT object-type accounting and restricted per-object tracked-state fits alter the interpretation of the mixed ten-object sample?
+
+We separate formal mathematical consequences of the forward--inverse map from deterministic numerical sensitivity experiments and from restricted-access per-object counterevidence. Multiplicative parameter invariance and constant-predictor leave-one-out scaling are classical results in nonlinear structural identifiability (Bellman and \AA{}str\"om, 1970)\nocite{bellman1970} and linear hat-matrix prediction-sum-of-squares (PRESS) theory (Allen, 1974)\nocite{allen1974}. Stating them explicitly for the Cowell drag operator exposes two pervasive domain traps: reporting conditional fixed-atmosphere curvature errors along a singular density--drag hyperbola, and mistaking an algebraic $N/(N-1)$ leave-one-out root-mean-square error (RMSE) ratio for predictive skill ($0$ skill relative to the training-mean predictor). Numerically, we execute fresh deterministic uncached NRLMSISE-00 refits paired with 20-period drag-free $J_2$ control integrations. Stepping osculating true anomaly at fixed Keplerian $(a,e)$ injects $+58.27\unit{kJ\,kg^{-1}}$ of $J_2$ potential energy ($44.29\,\%$ spread), and matching mechanical energy $E$ alone still alters $h_z$ and drag-free mean perigee by $11.34\unit{km}$ (leaving $15.85\,\%$ in $\nu$ and $16.40\,\%$ in $\omega$ confounded by orbital shape). By contrast, transporting one drag-free $J_2$ orbit across $0\degree$--$270\degree$ conserving $(E, h_z)$ and preserving mean perigee altitude $\bar{h}_p$ as an orbit-shape diagnostic reduces the conditional four-state initial-phase refit spread to $0.23\,\%$ under the stated NRLMSISE-00 model and eight-day target (without a matched stationary-density negative control, this conditional sensitivity does not uniquely attribute the residual $0.23\,\%$ variation to atmospheric sampling alone). Finally, we document the complete 21-object census ($4$ of $10$ storm-window decays are slower-decaying Falcon~9 debris), exact 652-case storm-cost statistics ($191$ cases below $0.5\unit{d}$), and all ten SGP4-initialized per-object calibrations ($5$ payloads spanning $0.046325$--$0.211038\unit{m^2\,kg^{-1}}$, $4$ debris spanning $0.014950$--$0.019288\unit{m^2\,kg^{-1}}$, and failed payload \texttt{2022-010Q}).
+
+Section~\ref{sec:literature} reviews Group~4-7 tracking limits, safehold accounts, operational ballistic calibration and structural-identifiability context. Section~\ref{sec:model} defines the scalar drag initial-value problem, SATCAT census and clock conventions. Section~\ref{sec:theory} states Propositions~\ref{prop:scaling} and~\ref{prop:loo}. Section~\ref{sec:res-ident} presents the uncached $J_2$/phase diagnosis, coupled-epoch refits, 652-case ensemble and 10-object per-object table. Sections~\ref{sec:discussion}--\ref{sec:availability} discuss methodological guardrails, conclusions and data availability.
+
+\section{Literature Context and Post-Deployment Observation Limits}
+\label{sec:literature}
+
+\subsection{Tracking completeness and safehold attitude accounts}
+\label{sec:lit-tracking}
+
+Published investigations of the February 2022 Starlink Group~4-7 loss highlight severe observational incompleteness between second-stage release and space-surveillance cataloguing. Guarnieri et al.'s 2023 preprint reports that Group~4-7 (COSPAR designator 2022-010) launched at 2022-02-03T18:13Z and released its spacecraft 15~min~31~s later, at 18:28Z. It describes an \emph{initial planned} elliptical orbit of $338\times210\unit{km}$ at $53.22\degree$ inclination and an intended operational altitude of approximately $540\unit{km}$ \citep[\S2]{guarnieri2023v1}. Its abstract reports 49 released spacecraft, 38 eventually lost and 32 never tracked. The preprint treats immediate loss of those 32 as an assumption and also discusses tracking-position problems; absence of tracking therefore does not establish their loss times \citep[\S4]{guarnieri2023v1}. The later journal edition also states an operational altitude of approximately $540\unit{km}$ \citep[p.~76]{guarnieri2025}. Because multi-pass track association is required before publishing two-line element sets, uncatalogued losses conflate rapid physical decay with post-deployment state dispersion.
+
+Published atmospheric studies use different altitude, averaging and reference conventions \citep{fang2022,he2023}, and both record qualitative safehold accounts without per-object telemetry. He et~al.\ (2023, pp.~2--3) state that SpaceX attempted to command the newly deployed satellites into an edge-on ``safe mode'' to minimise drag before the second storm phase caused 38 satellites to re-enter while 11 reached operational orbit, without specifying which individual satellites achieved edge-on flight. Fang et~al.\ (2022, pp.~2, 12) report more restrictively that only 11 of the 49 satellites were successfully commanded into safehold while the remaining 38 re-entered amid drag-induced attitude instability, implying that the six catalogued payloads decaying within thirty days belonged to the 38 lost spacecraft rather than the 11 survivors. No time-resolved attitude telemetry was available to this study for any of the 49 spacecraft.
+
+\subsection{Operational ballistic calibration and identifiability context}
+\label{sec:lit-capella}
+
+Where continuous onboard GPS or precision orbit determination spans well-sampled decay arcs, scalar inverse ballistic coefficients $\gamma = C_D A/m$ (or $C_B$) are routinely fitted conditionally on an empirical thermosphere; for example, Shambaugh (2024, pp.~4--6; Table~\ref{tab:compare-context}) fits altitude decay under NRLMSISE-00 to obtain an orientation-averaged $C_B = 0.085\unit{m^2\,kg^{-1}}$ for Capella Space SAR satellites near $525\unit{km}$. Even there, the estimate remains conditional on the adopted model density scale.
+
+In mathematical systems theory, parameter combinations that leave input--output trajectories invariant render a model structurally non-identifiable, producing rank-deficient sensitivity Jacobians and flat likelihood ridges (Bellman and \AA{}str\"om, 1970). Independently, in regression cross-validation, Allen's (1974) PRESS identity shows that for a linear projection matrix $H$ with leverage $h_{ii}$, deleting observation $i$ inflates its ordinary residual $e_i$ to $e_{(i)} = e_i / (1 - h_{ii})$; for an intercept-only constant predictor ($h_{ii} = 1/N$), every residual scales by $N/(N-1)$. Specialising both principles to post-deployment SATCAT decay dates --- where a nonlinear orbital boundary crossing collapses under a shared initial state into a scalar constant prediction --- reveals how structural degeneracy, $J_2$ osculating-element conventions and rocket-body debris pooling interact in practice.
+
+\section{Definitions, Scalar Drag Dynamics and Public Catalogue Structure}
+\label{sec:model}
+
+\subsection{Scalar drag initial-value problem and threshold operator}
+\label{sec:scalar-ode}
+
+Consider a point-mass object of mass $m$, reference area $A$ and effective drag coefficient $C_D$ moving in an ECI frame $(\mathbf{r}(t), \mathbf{v}(t)) \in \mathbb{R}^6$ for $t \ge t_0$ under point-mass-plus-$J_2$ gravitation $\mathbf{g}(\mathbf{r})$ and co-rotating relative velocity $\mathbf{v}_{\mathrm{rel}} = \mathbf{v} - \boldsymbol{\omega}_\oplus \times \mathbf{r}$:
+\begin{equation}
+\mathbf a_{\rm scalar}=-\tfrac12\rho\gamma |\mathbf v_{\rm rel}|\mathbf v_{\rm rel},\qquad
+\gamma=C_D A/m.
+\label{eq:drag}
+\end{equation}
+Write $\rho(\mathbf{r}, t; k) = k\,\rho_{\mathrm{model}}(\mathbf{r}, t)$, where $\rho_{\mathrm{model}} > 0$ is a deterministic thermospheric model under prescribed drivers and $k > 0$ is a dimensionless uniform density multiplier. Geomagnetic $ap$ comes from the GFZ $K_p/ap$ series \citep{gfzkp} and solar
+$F_{10.7}$ and $F_{10.7a}$ from the CelesTrak daily space-weather file
+\citep{celestrak}. NRLMSISE-00 \citep{picone2002} is evaluated through the \texttt{pymsis} package;
+NRLMSIS~2.0 \citep{emmert2021} and~2.1 through a Fortran driver built against the
+official NRL source, which is not redistributed with this work. Throughout the calibration analyses here, $\rho_{\mathrm{model}}$ is NRLMSISE-00 (\texttt{DOP853}, $\mathrm{rtol}=10^{-9}$, $\mathrm{atol}=10^{-6}$, maximum step $90\unit{s}$, WGS-84 geodetic altitude threshold $h_{\mathrm{th}} = 100\unit{km}$, swept across $80/100/120\unit{km}$).
+
+For initial state $\mathbf{x}_0 = (\mathbf{r}_0, \mathbf{v}_0)$ at epoch $t_0$ with $h(\mathbf{r}_0) > h_{\mathrm{th}}$, let $T(\mathbf{x}_0, t_0; k, \gamma) = \inf\{t - t_0 > 0 : h(\mathbf{r}(t)) \le h_{\mathrm{th}}\}$ denote elapsed time to threshold crossing along the unique solution of the initial-value problem
+\begin{equation}
+\dot{\mathbf{r}} = \mathbf{v},\qquad
+\dot{\mathbf{v}} = \mathbf{g}(\mathbf{r}) - \tfrac{1}{2}\,k\,\rho_{\mathrm{model}}(\mathbf{r}, t)\,\gamma\,|\mathbf{v}_{\mathrm{rel}}|\,\mathbf{v}_{\mathrm{rel}},\qquad
+(\mathbf{r}(t_0),\mathbf{v}(t_0)) = \mathbf{x}_0.
+\label{eq:ivp}
+\end{equation}
+In a shared-state calibration over $N$ catalogued objects with observed elapsed decay times $\mathbf{t}_{\mathrm{obs}} = (t_1, \dots, t_N)^\top$, all $N$ objects are assigned one common planned state $\mathbf{x}_0$ and epoch $t_0$, collapsing $N$ distinct initial-value problems into one scalar curve $\Pi \mapsto \tilde{T}(\Pi)$ fitted by unweighted least squares:
+\begin{equation}
+S(k, \gamma) = \sum_{i=1}^{N} \bigl(T(\mathbf{x}_0, t_0; k, \gamma) - t_i\bigr)^2.
+\label{eq:sse}
+\end{equation}
+
+\subsection{Complete 2022-010 catalogue accounting and object-type mixture}
+\label{sec:catalogue}
+
+At this work's pinned retrieval of 2026-08-05, the public catalogue held 21 objects under the 2022-010 designator
+\citep{celestrak}. Whereas $49 - 21 = 28$ numerically, the cited preprint reports 32 of the 49 payloads as never tracked \citep{guarnieri2023v1}. Reconciling $49$ deployed payloads with $32$ untracked payloads leaves $49 - 32 = 17$ catalogued payloads, so the 21 catalogued objects comprise 17 Starlink payloads (\texttt{PAY}) plus 4 non-payload entries (\texttt{DEB}). Authenticated Space-Track SATCAT typing identifies those four entries as Falcon~9 debris (\texttt{2022-010T, U, V, W}), closing the 21-object census across three disjoint groups:
+\begin{enumerate}
+\item \textbf{Nine operational-era payloads} with no recorded decay date (\texttt{2022-010F, G, H, J, K, M, N, P, S}).
+\item \textbf{Two late-decaying payloads} that re-entered years after the storm (\texttt{2022-010R} on \texttt{2023-10-17}, $621\unit{d}$; \texttt{2022-010E} on \texttt{2024-12-24}, $1\,055\unit{d}$), giving $9 + 2 = 11$ storm survivors consistent with Fang et~al.\ (2022) and He et~al.\ (2023).
+\item \textbf{Ten storm-window decayed objects} (\texttt{2022-02-06} to \texttt{2022-02-16}): six Starlink payloads (\texttt{2022-010A, B, C, D, L, Q}) and all four Falcon~9 debris objects (\texttt{2022-010T, U, V, W}, decaying at $13, 13, 11$ and $13\unit{d}$).
+\end{enumerate}
+Because our reduced public CSV strips object-type labels, the $6$-payload / $4$-debris split used here is attributed to the authenticated Space-Track SATCAT record (documented in this repository's \texttt{README.md} and \nolinkurl{evidence/PER_OBJECT_CALIBRATION.md}). Crucially, the four debris objects form the four longest-lived entries of the sorted legacy integer-day vector $(3, 3, 4, 5, 6, 9, 11, 13, 13, 13)\unit{d}$ (mean $8.0\unit{d}$, sample median $7.5\unit{d}$, sixth order statistic $9.0\unit{d}$, $\sum_{i=1}^{10}(t_i - 8.0)^2 = 164\unit{d^2}$).
+
+\subsection{Observation quantisation, censoring and clock-alignment error}
+\label{sec:clocks}
+
+Three features of $\mathbf{t}_{\mathrm{obs}}$ constrain inference. First, calendar-date (\texttt{YYYY-MM-DD}) SATCAT reporting imposes a $\pm0.5\unit{d}$ ($\pm12\unit{h}$) quantisation half-width; shifting all ten dates coherently by $\pm0.5\unit{d}$ bounds worst-case systematic date rounding without assuming independent uniform rounding noise (whose hypothetical sample-mean s.d.\ would be $1/\sqrt{120} \approx 0.091\unit{d}$, variance $0.0083\unit{d^2}$). Second, conditioning on catalogued entries omits unseen rapid decays: The cited preprint reports 32 payloads as never tracked \citep{guarnieri2023v1}, making fast-end left-truncation plausible though unprovable without tracking logs. Third, the legacy shared-state fit contains an explicit clock-alignment error: propagation starts at $t_0 = \text{\texttt{2022-02-03T18:28:00Z}}$ ($0.7694\unit{d}$ after midnight), whereas integer date differences count from launch-day midnight. Referencing calendar decay dates to noon UTC midpoints (\texttt{12:00:00Z}) yields $t_i^{\mathrm{aligned}} = t_i^{\mathrm{legacy}} - 0.7694\unit{d} + 0.5000\unit{d} = t_i^{\mathrm{legacy}} - 0.2694\unit{d}$ ($6.47\unit{h}$ shorter, mean $7.731\unit{d}$).
+
+\section{Mathematical Development: Scaling Symmetry and Constant-Predictor Identities}
+\label{sec:theory}
+
+\subsection{Exact density--drag scaling symmetry and rank-one information}
+\label{sec:scaling}
+
+\begin{proposition}[Reciprocal Scaling Invariance and Rank-1 Information Bound]
+\label{prop:scaling}
+Let $\rho_{\mathrm{model}}(\mathbf{r}, t)$ and $\mathbf{g}(\mathbf{r})$ be locally Lipschitz in $\mathbf{r}$ so that the initial-value problem~\eqref{eq:ivp} admits a unique solution on $[t_0, t_{\max}]$ for each $(k, \gamma) \in (0, \infty)^2$. Then:
+\begin{enumerate}
+\item[(a)] For every $c > 0$, $(ck, \gamma/c)$ generates the identical trajectory $(\mathbf{r}(t), \mathbf{v}(t))$, crossing time $T(\mathbf{x}_0, t_0; ck, \gamma/c) = T(\mathbf{x}_0, t_0; k, \gamma)$ and objective $S(ck, \gamma/c) = S(k, \gamma)$, depending on $(k, \gamma)$ solely through the dimensional product $\Pi = k\gamma = k\,C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$).
+\item[(b)] Wherever $\tilde{T}_i(\Pi) \equiv T(\mathbf{x}_{0,i}, t_{0,i}; 1, \Pi)$ is differentiable for $i = 1,\dots,N$, the $2\times2$ Gauss--Newton and (under any smooth likelihood $p(\mathbf{t}_{\mathrm{obs}} \mid \mathbf{T})$) Fisher information matrix $\mathcal{I}(k, \gamma)$ satisfies $\operatorname{rank}\mathcal{I}(k, \gamma) \le 1$; its nullspace always contains $\mathbf{v}_{\mathrm{null}} = (k, -\gamma)^\top$ and is spanned by $\mathbf{v}_{\mathrm{null}}$ whenever $\tilde{T}'_i(\Pi) \ne 0$ for at least one $i$ with positive-definite Fisher score weight.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Because $(ck)(\gamma/c) = k\gamma = \Pi$, Equation~\eqref{eq:ivp} and $\mathbf{x}_0$ are unchanged under $(k,\gamma)\mapsto(ck,\gamma/c)$, so uniqueness yields identical $(\mathbf{r},\mathbf{v})$, $T$ and $S$, proving~(a). For~(b), $\nabla_{(k,\gamma)} T_i(k,\gamma) = \tilde{T}'_i(\Pi)(\gamma, k)$, so every row of the $N\times2$ Jacobian $J(k,\gamma)$ is proportional to $(\gamma, k)$ and $J\mathbf{v}_{\mathrm{null}} = \mathbf{0}$. Hence $\mathcal{I}_{\mathrm{GN}} = \sigma^{-2}J^\top J$ and $\mathcal{I}_F = J^\top \mathbb{E}[(\nabla_{\mathbf{T}}\ell)(\nabla_{\mathbf{T}}\ell)^\top] J$ annihilate $\mathbf{v}_{\mathrm{null}}$, giving $\operatorname{rank}\mathcal{I}(k,\gamma) \le 1$ (and exact one-dimensional nullspace $\operatorname{span}\{\mathbf{v}_{\mathrm{null}}\}$ whenever $\operatorname{rank}\mathcal{I} = 1$).
+\end{proof}
+
+Proposition~\ref{prop:scaling} shows that scalar decay constrains only the dimensional product
+\begin{equation}
+k\,\frac{C_D A}{m} = 0.023745\unit{m^2\,kg^{-1}}
+\quad\left(\frac{B}{k} = \frac{m}{k\,C_D A} = 42.11\unit{kg\,m^{-2}},\quad k \equiv \frac{\rho}{\rho_{\mathrm{model}}}\right),
+\label{eq:fitted}
+\end{equation}
+distinct from inverse-length $\rho\,C_D A/m$ ($\mathrm{m^{-1}}$). Along each hyperbola $k\gamma = \Pi$, $S(k,\gamma)$ is constant, the Hessian on any regular stationary contour $\tilde{T}(\hat{\Pi}) = \bar{t}$ ($\tilde{T}'(\hat{\Pi}) \ne 0$) is the rank-one outer product $2N[\tilde{T}'(\hat{\Pi})]^2(\hat{\gamma}, \hat{k})^\top(\hat{\gamma}, \hat{k})$, and log-orthogonal coordinates $(u,v) = (\ln(k/k_0)+\ln(\gamma/\gamma_0),\,\ln(k/k_0)-\ln(\gamma/\gamma_0))$ carry zero Fisher information in $v$.
+
+\subsection{Shared-state constant prediction and leave-one-out error identity}
+\label{sec:constant-predictor}
+
+\begin{proposition}[Zero Relative Skill and Exact $N/(N-1)$ Leave-One-Out Ratio]
+\label{prop:loo}
+Suppose $N \ge 2$ observations $\mathbf{t}_{\mathrm{obs}} = (t_1,\dots,t_N)^\top$ are fitted by unweighted least squares~\eqref{eq:sse} using a shared-state model predicting one common time $\hat{t}(\Pi) = \tilde{T}(\Pi)$. If $\bar{t} = \frac{1}{N}\sum_{i=1}^N t_i$ and every leave-one-out training mean $\bar{t}_{-i} = \frac{1}{N-1}\sum_{j\ne i} t_j$ lie in $\operatorname{Im}(\tilde{T})$, then:
+\begin{enumerate}
+\item[(a)] Any full-sample minimiser satisfies $\tilde{T}(\hat{\Pi}) = \bar{t}$ with $\mathrm{RMSE}_{\mathrm{in}} = \sqrt{\frac{1}{N}\sum_{i=1}^N (t_i - \bar{t})^2}$, and for any train/test partition whose training mean $\bar{t}_R$ lies in $\operatorname{Im}(\tilde{T})$, any training minimiser predicts $\tilde{T}(\hat{\Pi}_R) = \bar{t}_R$, yielding zero out-of-sample skill relative to the training-mean predictor.
+\item[(b)] When $\mathrm{RMSE}_{\mathrm{in}} > 0$, $\mathrm{RMSE}_{\mathrm{LOO}} = \bigl[\tfrac{1}{N}\sum_{i=1}^N (t_i - \tilde{T}(\hat{\Pi}_{-i}))^2\bigr]^{1/2}$ satisfies
+\begin{equation}
+\frac{\mathrm{RMSE}_{\mathrm{LOO}}}{\mathrm{RMSE}_{\mathrm{in}}} = \frac{N}{N-1}
+\qquad\left(\text{and}\quad \frac{\mathrm{SSE}_{\mathrm{LOO}}}{\mathrm{SSE}_{\mathrm{in}}} = \left[\frac{N}{N-1}\right]^2\right).
+\label{eq:loo-identity}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any subset $R \subseteq \{1,\dots,N\}$ with $\bar{t}_R \in \operatorname{Im}(\tilde{T})$, $\sum_{j\in R}(\tau - t_j)^2 = \sum_{j\in R}(t_j - \bar{t}_R)^2 + |R|(\tau - \bar{t}_R)^2$ is minimised if and only if $\tilde{T}(\hat{\Pi}_R) = \bar{t}_R$, proving~(a). Setting $R = \{1,\dots,N\}\setminus\{i\}$ gives $t_i - \bar{t}_{-i} = t_i - (N\bar{t} - t_i)/(N-1) = \frac{N}{N-1}(t_i - \bar{t})$, matching Allen's (1974) leverage formula $e_{(i)} = e_i/(1 - 1/N)$; squaring and averaging yields~\eqref{eq:loo-identity}.
+\end{proof}
+
+For $N=10$ ($\bar{t} = 8.000\unit{d}$, $\mathrm{SSE}_{\mathrm{in}} = 164\unit{d^2}$, $\mathrm{SSE}_{\mathrm{LOO}} = 202.47\unit{d^2}$), $\mathrm{RMSE}_{\mathrm{in}} = 4.050\unit{d}$ and $\mathrm{RMSE}_{\mathrm{LOO}} = 4.500\unit{d}$ ($\mathrm{RMSE}_{\mathrm{LOO}}/\mathrm{RMSE}_{\mathrm{in}} = 10/9 \approx 1.111$; any hold-out split with attainable $\bar{t}_R$, such as the archive's $7/3$ split, behaves identically, while $N$-parameter shared-state inversion overfits with $0$ residual d.o.f., spanning $0.021084$--$0.060240\unit{m^2\,kg^{-1}}$ across the six payloads). Defining leave-one-out skill relative to the training-mean predictor by $S_{\mathrm{skill}} = 1 - \sum_i(t_i - \hat{t}_{-i})^2 / \sum_i(t_i - \bar{t}_{-i})^2$ gives $S_{\mathrm{skill}} = 0$ identically under a shared state, whereas object-specific states $\mathbf{x}_{0,i}$ break $\hat{t}_{-i} = \bar{t}_{-i}$ and yield $S_{\mathrm{skill}} < 0$ whenever unmodelled attitude or state errors degrade predictions below $\bar{t}_{-i}$.
+
+\section{Numerical Sensitivity, Boundary Validation and Per-Object Counterevidence}
+\label{sec:res-ident}
+
+\subsection{Historical shared-state checks versus deterministic uncached refits}
+\label{sec:epistemic}
+
+Table~\ref{tab:ident} summarises the historical shared-state calibration ($0.023745\unit{m^2\,kg^{-1}}$ on a first-query $5\degree$-longitude memoised density grid, shifting third-decimal decay time from $8.000\unit{d}$ to $7.995\unit{d}$ on a $15\degree$ grid) alongside exact scaling checks ($0.00$ relative decay-time difference across $k \in \{0.5, 1, 2\}$, and $3\times10^{-16}$ spread across $k \in [0.25, 4]$ at the sixth-order-statistic $9.0\unit{d}$ target $0.021084\unit{m^2\,kg^{-1}}$, above which $0.023745$ sits by $+12.6\,\%$, or $-11.2\,\%$ in reverse) and conditional curvature precision ($0.004068\unit{m^2\,kg^{-1}}$, $17.1\,\%$ from residual s.d.\ $\sqrt{164/9} = 4.269\unit{d}$ on $9$ d.o.f.). Removing the density cache entirely via fresh uncached \texttt{DOP853}/\texttt{brentq} refits (\texttt{NRLMSISE-00}, $\mathrm{xtol}=\mathrm{rtol}=10^{-7}$) gives $0.023764\unit{m^2\,kg^{-1}}$ at $0\degree$ ($+0.080\,\%$ above cached $0.023745\unit{m^2\,kg^{-1}}$) and $0.024602\unit{m^2\,kg^{-1}}$ after correcting the $0.2694\unit{d}$ midnight-clock offset (versus cached $0.024586\unit{m^2\,kg^{-1}}$, $+3.5\,\%$; epoch-aligned $\pm0.5\unit{d}$ quantisation envelope $0.023070$--$0.026301\unit{m^2\,kg^{-1}}$, width $13.1\,\%$).
+
+\begin{longtable}{p{4.3cm}p{3.9cm}p{5.2cm}}
+\caption{Shared-state conditional product estimates ($k\,C_D A/m$), scaling checks and one-at-a-time refit sensitivities under NRLMSISE-00.}
+\label{tab:ident} \\
+\toprule
+quantity or axis & value or range & interpretation \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\emph{Shared-state estimates and refit sensitivities, continued.}} \\
+\toprule
+quantity or axis & value or range & interpretation \\
+\midrule
+\endhead
+legacy cached shared fit ($8.000\unit{d}$ mean target) &
+  $0.023745\unit{m^2\,kg^{-1}}$ (uncached $0.023764$, $+0.080\,\%$) &
+  retains $0.2694\unit{d}$ midnight-clock error; pools 6 payloads and 4 Falcon~9 debris \\
+sixth-order-statistic $9.0\unit{d}$ scaling invariant &
+  $0.021084\unit{m^2\,kg^{-1}}$ ($3\times10^{-16}$ over $k = 0.25$--$4$) &
+  sixth sorted day (median is $7.5\unit{d}$); $0.023745$ is $12.6\,\%$ higher ($k=0.5,1,2$ check gives $0.00$ diff.) \\
+1D curvature s.e.\ ($k=1$ slice) &
+  $0.004068\unit{m^2\,kg^{-1}}$ ($17.1\,\%$) &
+  9 d.o.f.\ ($\mathrm{SSE}=164\unit{d^2}$); excludes singular $(k,-\gamma)^\top$ ridge \\
+re-entry floor \& ODE rtol &
+  $80/100/120\unit{km}$; $10^{-7}/10^{-9}/10^{-11}$ &
+  $0.13\,\%$ and $0.03\,\%$ midpoint spans \\
+epoch shift, fixed $8.0\unit{d}$ duration &
+  $\pm6\unit{h}$: $0.023705$--$0.023761\unit{m^2\,kg^{-1}}$ &
+  $0.24\,\%$ midpoint span (force-history timing only; uncoupled from target duration) \\
+coupled release-epoch shift ($t_0 \pm 6\unit{h}$, $t_i - t_0 \mp 0.25\unit{d}$) &
+  $0.022994$--$0.024567\unit{m^2\,kg^{-1}}$ (aligned $0.023777$--$0.025466$) &
+  $6.62\,\%$ midpoint span ($6.86\,\%$ aligned; uncached refit holding UTC decay dates fixed) \\
+coherent date quantisation &
+  $\pm0.5\unit{d}$: $0.022334$--$0.025353\unit{m^2\,kg^{-1}}$ &
+  width $12.7\,\%$ of $0.023745$ ($13.1\,\%$ on aligned $0.024586$) \\
+clock-alignment correction &
+  $-0.2694\unit{d}$ target shift &
+  $0.024586\unit{m^2\,kg^{-1}}$ cached ($0.024602$ uncached), $+3.5\,\%$ above $0.023745$ \\
+\bottomrule
+\end{longtable}
+
+Note the crucial physical distinction between the two $\pm6\unit{h}$ epoch rows of Table~\ref{tab:ident}: shifting $t_0$ while holding elapsed target durations fixed at $8.0\unit{d}$ tests atmospheric force-history timing alone ($0.24\,\%$), whereas shifting release time $t_0 \pm 6\unit{h}$ against fixed UTC calendar decay dates moves target elapsed times oppositely to $8.25, 8.00, 7.75\unit{d}$ ($7.981, 7.731, 7.481\unit{d}$ aligned), producing a $6.62\,\%$ ($6.86\,\%$ aligned) refit spread.
+
+\subsection{Orbital-phase $J_2$ energy diagnosis, perigee rotation and 652-case ensemble}
+\label{sec:refit-axes}
+
+Why did stepping initial osculating true anomaly $\nu \in \{0\degree, 90\degree, 180\degree, 270\degree\}$ in the historical audit span $44.30\,\%$ ($0.020487$ to $0.032143\unit{m^2\,kg^{-1}}$; $44.21\,\%$ across six-point forward-grid medians $0.026287, 0.035375, 0.022568, 0.034988\unit{m^2\,kg^{-1}}$; and $44.3\,\%$ across $15\degree$-bin decay times $7.995, 10.838, 6.910, 10.727\unit{d}$)? Contrary to a naive geometric reading, stepping $\nu$ at fixed $(a_0, e_0, i_0, \Omega=0\degree, \omega=0\degree)$ in the perigee--apogee initial-state constructor does \emph{not} rotate perigee: the two-body eccentricity vector $\mathbf{e} = (\mathbf{v}\times(\mathbf{r}\times\mathbf{v}))/\mu - \mathbf{r}/r = (0.009621, 0, 0)^\top$ is identical across all four states.
+
+Table~\ref{tab:phase-j2} diagnoses the true physical mechanisms via deterministic uncached NRLMSISE-00 refits paired with 20-period drag-free central-plus-$J_2$ control integrations (\texttt{DOP853}, $\mathrm{rtol}=2\times10^{-11}$, $\mathrm{atol}=10^{-8}$, maximum step $50\unit{s}$). Three distinct layers emerge:
+
+\begin{enumerate}
+\item \textbf{Fixed-Keplerian osculating $\nu$ ($44.29\,\%$ spread) injects $J_2$ potential energy and alters orbital shape.} Holding two-body $(a_0, e_0)$ fixed gives identical two-body energy $-\mu/(2a_0)$, but $U_{J_2}(\mathbf{r}) = \frac{\mu J_2 R_e^2}{2r^3}(3\sin^2\phi - 1)$ jumps from $-30.70\unit{kJ\,kg^{-1}}$ ($\nu=0\degree$) and $-28.97\unit{kJ\,kg^{-1}}$ ($\nu=180\degree$, $+1.72\unit{kJ\,kg^{-1}}$) to $+27.58\unit{kJ\,kg^{-1}}$ at $\nu=90\degree, 270\degree$ ($\phi = \pm53.22\degree$). That $+58.27\unit{kJ\,kg^{-1}}$ mechanical-energy jump raises mean semi-major axis by $\Delta\bar{a} \approx +12.94\unit{km}$ and shifts 20-period drag-free mean osculating perigee across $198.29$--$216.04\unit{km}$ ($17.74\unit{km}$ spread), requiring $\hat{\gamma} = 0.032187$ and $0.031853\unit{m^2\,kg^{-1}}$ at $90\degree, 270\degree$.
+
+\item \textbf{Matching mechanical energy $E$ alone ($15.85\,\%$ in $\nu$, $16.40\,\%$ in $\omega$) does not isolate atmospheric sampling because it leaves orbital shape non-invariant.} Adjusting initial osculating $a$ alone ($\Delta a = 0, -12.95, -0.38, -12.95\unit{km}$ in $\nu$; $-13.13\unit{km}$ in $\omega$) at fixed $(e_0, i_0)$ equalises $E$ to $<10^{-8}\unit{J\,kg^{-1}}$, yet shifts conserved polar angular momentum $h_z$ by $-0.097\,\%$ ($-0.099\,\%$ in $\omega$). It also leaves a large $11.34\unit{km}$ spread in 20-period drag-free mean osculating perigee ($197.92$--$209.25\unit{km}$, mean $e$ spanning $0.00876$--$0.01046$; and $10.88\unit{km}$, $198.37$--$209.25\unit{km}$ for $E$-matched $\omega$). Consequently, the $15.85\,\%$ and $16.40\,\%$ spreads remain conditional convention comparisons combining $J_2$ orbital-shape/perigee-altitude differences with thermospheric sampling rather than isolated atmospheric effects.
+
+\item \textbf{Same-orbit drag-free $J_2$-transported phase sweep yields a conditional $0.23\,\%$ four-state initial-phase sensitivity.} Transporting the reference $\nu=0\degree$ state along one single drag-free central-plus-$J_2$ trajectory to argument-of-latitude phases $u \in \{0\degree, 90\degree, 180\degree, 270\degree\}$ ($t_{\mathrm{trans}} = 0, 1332.0, 2694.0, 4056.0\unit{s}$) and launching all four states at $t_0$ conserves $E$ to $2.6\times10^{-8}\unit{J\,kg^{-1}}$ and $h_z$ to $4.4\times10^{-14}\,\%$. Minimum drag-free radius altitude stays within $209.987$--$209.989\unit{km}$, and 20-period drag-free mean perigee altitude stays within $209.24$--$209.27\unit{km}$ ($0.038\unit{km}$ finite-window residual). Under this same-orbit control, the four uncached NRLMSISE-00 refits ($0.023764, 0.023784, 0.023766, 0.023728\unit{m^2\,kg^{-1}}$) span $0.23\,\%$ ($0.2323\,\%$) for the eight-day mean target, compared with $15.85\,\%$ under $E$-only matching and $44.29\,\%$ under fixed-Keplerian osculating $\nu$. Direct forward re-evaluation of each fitted parameter verifies target-space crossing times $T(\hat{\gamma}) = 7.999989, 8.000020, 7.999979, 8.000003\unit{d}$ against the $8.000\unit{d}$ target, with signed residuals $-0.96, +1.70, -1.84, +0.28\unit{s}$ (all within a $10\unit{s}$ target-time tolerance) and smooth $\hat{\gamma} \pm 10^{-7}\unit{m^2\,kg^{-1}}$ bracket spans of $4.88, 12.77, 4.21, 4.14\unit{s}$ showing no orbital-pass switch. Because the three sweeps differ simultaneously across orbital-shape, initial-position and drag-history conditions, comparing their $44.29\,\%$, $15.85\,\%$ and $0.23\,\%$ spans reports the change in conditional refit spread across conventions rather than a measured causal fraction attributable to $J_2$ alone; likewise, finite-arc drag history and terminal $100\unit{km}$ first-crossing geometry remain unseparated in the residual $0.23\,\%$ spread without an explicit stationary-density negative control.
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Deterministic uncached NRLMSISE-00 fitted $\hat{\gamma}$ ($\mathrm{m^2\,kg^{-1}}$, $8.000\unit{d}$ mean target) across five orbital-phase and perigee conventions alongside 20-period drag-free central-plus-$J_2$ mean osculating perigee spreads ($\Delta\bar{h}_p$).}
+\label{tab:phase-j2}
+\begin{tabular}{p{3.9cm}rrrrrr}
+\toprule
+sweep convention & $0\degree$ & $90\degree$ & $180\degree$ & $270\degree$ & $\hat{\gamma}$ span & $\Delta\bar{h}_p$ (km) \\
+\midrule
+osculating $\nu$ (fixed $a_0,e_0$) & $0.023764$ & $0.032187$ & $0.020515$ & $0.031853$ & $44.29\,\%$ & $17.74$ \\
+$E$-matched $\nu$ (varies $a$ only) & $0.023764$ & $0.022048$ & $0.020275$ & $0.021810$ & $15.85\,\%$ & $11.34$ \\
+same-orbit $J_2$-transported $u$ & $0.023764$ & $0.023784$ & $0.023766$ & $0.023728$ & $0.23\,\%$ & $0.04$ \\
+perigee rotation $\omega$ (fixed $a_0,e_0$) & $0.023764$ & $0.033188$ & $0.024486$ & $0.030770$ & $33.09\,\%$ & --- \\
+$E$-matched $\omega$ (varies $a$ only) & $0.023764$ & $0.022438$ & $0.024486$ & $0.020775$ & $16.40\,\%$ & $10.88$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across all $652$ rows of the stored scalar NRLMSISE-00 uncertainty ensemble (varying perigee $208$--$212\unit{km}$ [$8.54\,\%$ OAT median spread], apogee $335$--$341\unit{km}$ [$5.11\,\%$], inclination, $\nu$, quiet $ap$, a storm-excess density multiplier, eastward wind and date offset), modelled $100\unit{km}$ storm lifetime cost spans $0.183$ to $2.720\unit{d}$ (median $0.670\unit{d}$), corresponding to $2.60\,\%$ to $25.60\,\%$ of quiet lifetime (median $8.64\,\%$). Exactly $191$ of the $652$ cases ($29.29\,\%$) yield storm costs below the $0.5\unit{d}$ SATCAT calendar-date half-width. Maximum absolute storm cost ($2.720\unit{d}$: quiet $10.633\unit{d}$ minus storm $7.913\unit{d}$, or $25.58\,\%$ of quiet lifetime) occurs in \texttt{corner\_HLHLLH+offset+0.5d} at perigee $212\unit{km}$, apogee $335\unit{km}$, inclination $53.32\degree$, initial true anomaly $0\degree$, quiet $ap=2$, storm-excess density multiplier $3.5$, $0\unit{m\,s^{-1}}$ eastward wind and $+0.5\unit{d}$ decay-date offset (while maximum fractional cost $25.60\,\%$, $2.719\unit{d}$ of $10.623\unit{d}$, occurs at $341\unit{km}$ apogee in \texttt{corner\_HHHLLH+offset+0.5d}).
+
+\subsection{Restricted per-object SGP4-initialized counterevidence}
+\label{sec:counterevidence}
+
+Table~\ref{tab:compare-context} contrasts the shared-state estimates ($0.023745$--$0.024602\unit{m^2\,kg^{-1}}$, sitting at $2.05\times$ legacy edge-on while $30\degree$ and broadside are $3.95\times$ and $6.80\times$ legacy fit) against prescribed proxy scenarios. To test within conditional NRLMSISE-00 models whether the catalogue excludes $0.093728\unit{m^2\,kg^{-1}}$, Table~\ref{tab:per-object} reports the complete ten-object restricted Space-Track calibration. Each object's initial Cartesian state is evaluated strictly at its own first tracked element epoch (\texttt{element-0}) via SGP4 in the True Equator, Mean Equinox (TEME) frame, avoiding raw TLE mean-to-osculating misuse while treating TEME as inertial over single-week arcs. Each state is then propagated with Cowell \texttt{DOP853} ($90\unit{s}$ max step, $100\unit{km}$ WGS-84 floor, $45\unit{d}$ cap) across a $61$-point geometric grid $\gamma \in [0.004, 0.5]\unit{m^2\,kg^{-1}}$ ($732$ total propagations), inverting log-log decay curves against noon-anchored decay dates via bounded scalar minimisation of squared residual in $\ln\gamma$ (absolute tolerance $10^{-10}$, distinct from the direct uncached Brent root-finding used in Table~\ref{tab:phase-j2}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparison of shared-state conditional products $k\,C_D A/m$ against single-state proxy scenarios and external context.}
+\label{tab:compare-context}
+\begin{tabular}{p{5.5cm}rp{5.5cm}}
+\toprule
+quantity & value (m$^2$\,kg$^{-1}$) & ratio to legacy fit or note \\
+\midrule
+legacy shared-state fit ($5\degree$ cached; uncached $0.023764$) & $0.023745$ & $1.00$ (clock \& debris-mixture bias) \\
+epoch-aligned shared refit ($5\degree$ cached; uncached $0.024602$) & $0.024586$ & $1.04$ ($+3.5\,\%$ clock fix) \\
+prescribed edge-on proxy (legacy \texttt{V1} / \texttt{V3-pair}) & $0.011572$ & $0.49$ (\texttt{V3-pair} gives $0.013482$) \\
+prescribed nominal $30\degree$ proxy (\texttt{V1} / \texttt{V3-pair}) & $0.093728$ & $3.95$ (\texttt{V3-pair} gives $0.087889$) \\
+prescribed broadside $90\degree$ proxy (\texttt{V1} / \texttt{V3-pair}) & $0.161361$ & $6.80$ (\texttt{V3-pair} gives $0.162291$) \\
+scalar anchor & $\gamma_{\mathrm{eff}}=0.085\,\mathrm{m^2\,kg^{-1}}$ & external
+  historical reference attributed to a Capella Space SAR satellite \citep{shambaugh2024}; source coefficient on p.~6; NOT these spacecraft \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete ten-object per-object calibration summary from SGP4-at-epoch first-tracked states (\texttt{element-0}) across the 61-point $[0.004, 0.5]\unit{m^2\,kg^{-1}}$ NRLMSISE-00 grid ($n_{\mathrm{el}}$ denotes total tracked GP element sets per object; derived summary only, zero raw TLEs emitted).}
+\label{tab:per-object}
+\begin{tabular}{llrlrrrr}
+\toprule
+COSPAR & NORAD & class & $n_{\mathrm{el}}$ & \texttt{element-0} UTC & $h_p \times h_a$ (km) & $t_{\mathrm{obs}}$ (d) & $\hat{\gamma}$ (m$^2$\,kg$^{-1}$) \\
+\midrule
+2022-010A & 51456 & PAY & 8 & 2022-02-05T19:00:34Z & $195.7\times268.9$ & $0.708$ & $0.114540$ \\
+2022-010B & 51457 & PAY & 4 & 2022-02-05T19:02:34Z & $196.7\times309.5$ & $2.707$ & $0.046325$ \\
+2022-010C & 51458 & PAY & 3 & 2022-02-05T16:10:42Z & $208.1\times319.1$ & $0.826$ & $0.211038$ \\
+2022-010D & 51459 & PAY & 3 & 2022-02-05T17:36:27Z & $197.2\times302.0$ & $1.766$ & $0.066457$ \\
+2022-010L & 51466 & PAY & 3 & 2022-02-07T14:00:01Z & $203.6\times299.0$ & $1.917$ & $0.073206$ \\
+2022-010Q & 51470 & PAY & 22 & 2022-02-08T02:00:01Z & $138.2\times177.2$ & $4.417$ & not fitted \\
+2022-010T & 51473 & DEB & 18 & 2022-02-08T15:48:41Z & $202.5\times295.1$ & $7.841$ & $0.015997$ \\
+2022-010U & 51474 & DEB & 21 & 2022-02-08T14:22:12Z & $201.7\times302.1$ & $7.901$ & $0.016657$ \\
+2022-010V & 51475 & DEB & 15 & 2022-02-08T15:44:00Z & $201.0\times288.7$ & $5.844$ & $0.019288$ \\
+2022-010W & 51476 & DEB & 19 & 2022-02-08T15:44:47Z & $200.8\times292.4$ & $7.844$ & $0.014950$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Four conditional counterexamples follow from Table~\ref{tab:per-object}. First, the five converged payload fits ($0.046325$--$0.211038\unit{m^2\,kg^{-1}}$) contain the nominal $30\degree$ proxy ($0.093728\unit{m^2\,kg^{-1}}$; \texttt{V3-pair} $0.087889\unit{m^2\,kg^{-1}}$) and do not overlap the four Falcon~9 debris fits ($0.014950$--$0.019288\unit{m^2\,kg^{-1}}$), while any finite sixth payload value preserves interval containment. More strongly, evaluating the $\pm0.5\unit{d}$ calendar-date quantisation band directly on each object's monotonic decay curve yields five pairs of disjoint payload tolerance intervals --- widest between \texttt{2022-010B} ($[0.0393, 0.0565]\unit{m^2\,kg^{-1}}$) and \texttt{2022-010C} ($\ge0.1314\unit{m^2\,kg^{-1}}$, upper endpoint above the $0.5\unit{m^2\,kg^{-1}}$ grid; gap $0.0748\unit{m^2\,kg^{-1}}$) --- proving directly within this NRLMSISE-00 / SGP4-at-epoch model that no single scalar drag coefficient fits all payloads within $\pm0.5\unit{d}$, independent of any cross-validation subset choice. Second, payload \texttt{2022-010Q} (\texttt{NORAD 51470}) fails from \texttt{element-0} (\texttt{2022-02-08T02:00:01Z}, $138.2\times177.2\unit{km}$), where the entire $[0.004, 0.5]\unit{m^2\,kg^{-1}}$ grid predicts $0.924\unit{d}$ down to $0.019\unit{d}$ against its $4.417\unit{d}$ catalogue duration; refitting from \texttt{element-1} ($191.9\times251.4\unit{km}$, $4.106\unit{d}$) gives $0.014955\unit{m^2\,kg^{-1}}$ while \texttt{2022-010D} jumps from $0.066457$ to $0.180756\unit{m^2\,kg^{-1}}$ ($225.2\times330.3\unit{km}$, $1.500\unit{d}$). These element-to-element jumps are jointly consistent with multiple unresolved causes --- unmodelled onboard thrust or orbit-raising manoeuvres, rapid attitude evolution, drag/thermospheric model error, or early-TLE orbit-determination error --- none of which can be separated from catalogue dates alone. Third, to avoid outcome-dependent pre-filtering, the primary shared-parameter fits retain all eligible storm-window objects including \texttt{2022-010Q}: fitting one shared parameter across each object's own tracked decay curve yields $0.083507\unit{m^2\,kg^{-1}}$ across all six payloads ($0.891\times$ nominal) versus $0.016511\unit{m^2\,kg^{-1}}$ on the four debris and $0.032010\unit{m^2\,kg^{-1}}$ across all ten objects ($0.342\times$ nominal, $2.77\times$ legacy edge-on), proving how slow-tail debris pull mixed fits downward (an explicitly labelled outcome-selected sensitivity excluding \texttt{2022-010Q} gives $0.085858\unit{m^2\,kg^{-1}}$ on five payloads, $0.916\times$ nominal, and $0.032093\unit{m^2\,kg^{-1}}$ on nine objects). Fourth, full-population leave-one-out cross-validation retaining \texttt{2022-010Q} breaks the $N/(N-1)$ ratio on every class (all ten objects: $3.7051\unit{d}$ over $3.2692\unit{d} = 1.1334$ vs $10/9 = 1.1111$, $+2.00\,\%$; all six payloads: $2.0645/1.9323 = 1.0684$ vs $6/5 = 1.2000$, $-10.96\,\%$; four debris: $0.8209/0.6378 = 1.2870$ vs $4/3 = 1.3333$, $-3.48\,\%$), with skill relative to the training-mean predictor negative on all six payloads ($-0.8833$, baseline RMSE $1.5044\unit{d}$) and all ten objects ($-0.3912$, baseline $3.1413\unit{d}$), and positive only on debris ($+0.5038$, baseline $1.1653\unit{d}$); in the outcome-selected sensitivity excluding \texttt{2022-010Q}, skill remains negative on five payloads ($-0.5269$, LOO $1.1447\unit{d}$ over in-sample $0.8238\unit{d}$, ratio $1.3896$ vs $1.2500$, $+11.17\,\%$, baseline $0.9264\unit{d}$) and nine objects ($-0.1769$, $3.6356/3.1356 = 1.1594$ vs $9/8 = 1.1250$, $+3.06\,\%$, baseline $3.3512\unit{d}$).
+
+\section{Discussion and Methodological Guardrails}
+\label{sec:discussion}
+
+Combining structural identifiability, PRESS leverage algebra, uncached $J_2$ orbital mechanics and per-object TLE diagnostics yields four generalisable guardrails for post-deployment low-Earth-orbit anomaly investigations:
+\begin{enumerate}
+\item \textbf{Report the dimensional product $\Pi = k\,C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$), never an unqualified $C_D$ or $k$.} By Proposition~\ref{prop:scaling}, separating spacecraft aerodynamics from storm density bias requires independent measurements (such as onboard accelerometers paired with known attitude/CAD or co-orbiting calibration spheres), never decay times alone.
+\item \textbf{Benchmark shared-state regressions against the $N/(N-1)$ training-mean identity.} By Proposition~\ref{prop:loo}, $\mathrm{RMSE}_{\mathrm{LOO}}/\mathrm{RMSE}_{\mathrm{in}} = N/(N-1)$ signifies zero skill relative to the training-mean predictor rather than model validation.
+\item \textbf{Verify drag-free $J_2$ conserved invariants ($E$, $h_z$) alongside the mean-perigee diagnostic ($\bar{h}_p$) before claiming phase isolation.} Stepping osculating true anomaly at fixed $(a_0,e_0)$ injects $+58.27\unit{kJ\,kg^{-1}}$ of $J_2$ potential energy ($44.29\,\%$ spread), and matching $E$ alone by varying $a$ still leaves an $11.34\unit{km}$ drag-free mean-perigee shift ($15.85\,\%$ spread); transporting a single drag-free $J_2$ orbit across $0\degree$--$270\degree$ reduces the conditional four-state initial-phase refit spread to $0.23\,\%$ under the stated model and eight-day target, whereas unique attribution to atmospheric sampling alone requires a matched stationary-density negative control.
+\item \textbf{Separate payloads from rocket-body debris and audit initial-TLE consistency.} Pooling payloads with upper-stage debris biases mixed drag estimates strongly downward. Conditional per-object TLE intervals ($0.046325$--$0.211038\unit{m^2\,kg^{-1}}$, with disjoint $\pm0.5\unit{d}$ tolerance bands such as \texttt{2022-010B} $[0.0393,0.0565]$ versus \texttt{2022-010C} $\ge0.1314\unit{m^2\,kg^{-1}}$) serve only as model-relative counterexamples rather than validated spacecraft measurements given missing payloads ($32$ untracked), element-to-element jumps (\texttt{2022-010Q}, \texttt{2022-010D}, where thrust, attitude, model error and TLE state error remain confounded), $\pm0.5\unit{d}$ date rounding ($191$ of $652$ ensemble storm costs $<0.5\unit{d}$) and negative full-population payload predictive skill ($-0.8833$ across all six payloads; $-0.5269$ on the outcome-selected five-payload subset).
+\end{enumerate}
+
+\section{Conclusion}
+\label{sec:conclusions}
+
+\begin{enumerate}
+\item Exact scaling symmetry $(k,\gamma)\mapsto(ck,\gamma/c)$ renders atmospheric density scale $k$ and drag parameter $\gamma = C_D A/m$ structurally non-identifiable ($\operatorname{rank}\mathcal{I} \le 1$), restricting scalar decay inference to the dimensional product $k\,C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$).
+
+\item Shared-state unweighted least squares predicts any attainable training-set mean, yielding zero out-of-sample skill relative to the training-mean predictor and $\mathrm{RMSE}_{\mathrm{LOO}}/\mathrm{RMSE}_{\mathrm{in}} = N/(N-1) = 10/9 \approx 1.111$ ($4.500\unit{d}$ versus $4.050\unit{d}$) by algebra.
+
+\item Deterministic uncached NRLMSISE-00 refits ($0.023764\unit{m^2\,kg^{-1}}$, $+0.080\,\%$ vs cached $0.023745$; epoch-aligned $0.024602$ vs cached $0.024586\unit{m^2\,kg^{-1}}$, $+3.5\,\%$; coupled $t_0 \pm 6\unit{h}$ span $6.62\,\%$--$6.86\,\%$) paired with 20-period drag-free $J_2$ controls show that fixed-Keplerian ($44.29\,\%$) and $E$-only-matched ($15.85\,\%$ in $\nu$, $16.40\,\%$ in $\omega$) spreads remain confounded by $J_2$ energy and orbital-shape shifts ($11.34\unit{km}$ and $10.88\unit{km}$ mean perigee spreads). By contrast, same-orbit drag-free $J_2$-transported phases conserve the exact $J_2$ integrals $(E, h_z)$ while preserving mean perigee altitude $\bar{h}_p$ as an orbit-shape diagnostic, reducing the conditional four-state initial-phase refit spread to $0.23\,\%$ under the stated NRLMSISE-00 model and eight-day target (finite-arc drag history and terminal crossing geometry remain unseparated without a stationary-density negative control), while $191$ of $652$ scalar uncertainty cases ($29.29\,\%$) lie below $0.5\unit{d}$ ($2.60\,\%$--$25.60\,\%$ of quiet life).
+
+\item Four Falcon~9 debris objects form the $11$--$13\unit{d}$ slow tail of the ten-object sample; SGP4-initialized per-object fits over the 61-point $[0.004, 0.5]\unit{m^2\,kg^{-1}}$ grid give $0.046325$--$0.211038\unit{m^2\,kg^{-1}}$ across five converged payloads (bracketing $0.093728\unit{m^2\,kg^{-1}}$ and exhibiting disjoint $\pm0.5\unit{d}$ tolerance intervals, e.g., \texttt{2022-010B} $[0.0393,0.0565]$ vs \texttt{2022-010C} $\ge0.1314\unit{m^2\,kg^{-1}}$). Retaining failed payload \texttt{2022-010Q} (\texttt{NORAD 51470}) in full-population shared fits gives $0.083507\unit{m^2\,kg^{-1}}$ on all six payloads versus $0.016511\unit{m^2\,kg^{-1}}$ on debris and $0.032010\unit{m^2\,kg^{-1}}$ on all ten objects, with negative leave-one-out skill on payloads ($-0.8833$; $-0.5269$ on the outcome-selected five-payload sensitivity) and combined ($-0.3912$; $-0.1769$ on nine objects).
+\end{enumerate}
+
+\section{Data and Code Availability}
+\label{sec:availability}
+
+All open-source Apache-2.0 Python propagation and calibration modules (\nolinkurl{src/thermosphere_consequence/}), deterministic diagnostic scripts (\nolinkurl{scripts/run_referee_revision_diagnostics.py}, \nolinkurl{scripts/run_per_object_calibration.py}, \nolinkurl{scripts/run_uncertainty_analysis.py}), portable dependency specification (\nolinkurl{requirements.portable.txt}), derived JSON/CSV artefacts (\nolinkurl{evidence/uncertainty_analysis.json}, \nolinkurl{evidence/per_object_calibration.json}, \nolinkurl{evidence/referee_revision_diagnostics.json}), cryptographic SHA-256 manifest (\nolinkurl{MANIFEST.sha256}), shared-kernel provenance (\nolinkurl{KERNEL_PROVENANCE.json}) and offline/live verification runner (\nolinkurl{verify_all_claims.py}) are archived in the standalone release repository \texttt{leo-drag-identifiability} (\url{https://github.com/wseltd/leo-drag-identifiability}, release \texttt{v1.0.0}; archival Zenodo DOI assigned upon public release). Public CelesTrak SATCAT/solar-flux and GFZ $K_p/ap$ (CC~BY~4.0) inputs are openly available upstream. Two empirical disclosures --- authenticated \texttt{PAY}/\texttt{DEB} typing (Section~\ref{sec:catalogue}) and the derived per-object summary (Table~\ref{tab:per-object}) --- rest on account-restricted Space-Track records (\url{https://www.space-track.org/}, designator \texttt{2022-010}), from which zero raw TLEs are redistributed. AI coding and editorial assistants were used under the author's supervision; all scientific interpretations and responsibility rest with the author.
+
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Allen(1974)]{allen1974}
+David~M. Allen.
+\newblock The relationship between variable selection and data agumentation and
+  a method for prediction.
+\newblock \emph{Technometrics}, 16\penalty0 (1):\penalty0 125--127, 1974.
+\newblock \doi{10.1080/00401706.1974.10489157}.
+
+\bibitem[Bellman and {\AA}str{\"o}m(1970)]{bellman1970}
+R.~Bellman and K.~J. {\AA}str{\"o}m.
+\newblock On structural identifiability.
+\newblock \emph{Mathematical Biosciences}, 7\penalty0 (3--4):\penalty0
+  329--339, 1970.
+\newblock \doi{10.1016/0025-5564(70)90132-X}.
+
+\bibitem[{CelesTrak}(2026)]{celestrak}
+{CelesTrak}.
+\newblock Satellite catalogue (SATCAT) and daily space-weather data file, 2026.
+\newblock URL \url{https://celestrak.org/}.
+
+\bibitem[Emmert et~al.(2021)]{emmert2021}
+J.~T. Emmert, D.~P. Drob, J.~M. Picone, D.~E. Siskind, M.~Jones~Jr., M.~G.
+  Mlynczak, et~al.
+\newblock {NRLMSIS} 2.0: A whole-atmosphere empirical model of temperature and
+  neutral species densities.
+\newblock \emph{Earth and Space Science}, 8\penalty0 (3):\penalty0
+  e2020EA001321, 2021.
+\newblock \doi{10.1029/2020EA001321}.
+
+\bibitem[Fang et~al.(2022)Fang, Kubaryk, Goldstein, Li, Fuller-Rowell,
+  Millward, Singer, Steenburgh, Westerman, and Babcock]{fang2022}
+Tzu-Wei Fang, Adam Kubaryk, David Goldstein, Zhuxiao Li, Tim Fuller-Rowell,
+  George Millward, Howard~J. Singer, Robert Steenburgh, Solomon Westerman, and
+  Erik Babcock.
+\newblock Space weather environment during the {SpaceX} {Starlink} satellite
+  loss in {February} 2022.
+\newblock \emph{Space Weather}, 20\penalty0 (11):\penalty0 e2022SW003193, 2022.
+\newblock \doi{10.1029/2022SW003193}.
+
+\bibitem[{GFZ German Research Centre for Geosciences}(2026)]{gfzkp}
+{GFZ German Research Centre for Geosciences}.
+\newblock {$K_p$} and $ap$ geomagnetic indices (CC~BY~4.0; Matzka et~al., 2021, doi:10.5880/Kp.0001), 2026.
+\newblock URL \url{https://kp.gfz.de/}.
+
+\bibitem[Guarnieri et~al.(2023)]{guarnieri2023v1}
+Fernando Guarnieri, Bruce~T. Tsurutani, Rajkumar Hajra, Ezequiel Echer, and Gurbax~S. Lakhina.
+\newblock NORAD Tracking of the February 2022 Starlink Satellites (and the Possible Immediate Loss of 32 Satellites).
+\newblock Preprint, arXiv:2307.02923v1, 2023.
+\newblock URL \url{https://arxiv.org/abs/2307.02923v1}.
+
+\bibitem[Guarnieri et~al.(2025)]{guarnieri2025}
+F.~L. Guarnieri, B.~T. Tsurutani, R.~Hajra, E.~Echer, and G.~S. Lakhina.
+\newblock NORAD tracking of the 2022 February Starlink satellites and the
+  immediate loss of 32 satellites.
+\newblock \emph{Nonlinear Processes in Geophysics}, 32:\penalty0 75--88, 2025.
+\newblock \doi{10.5194/npg-32-75-2025}.
+
+\bibitem[He et~al.(2023)He, Astafyeva, Yue, Pedatella, Lin, Fuller-Rowell,
+  Fedrizzi, Codrescu, Doornbos, Siemes, Bruinsma, Pitout, and Kubaryk]{he2023}
+Jianhui He, Elvira Astafyeva, Xinan Yue, Nicholas~M. Pedatella, Dong Lin,
+  Timothy~J. Fuller-Rowell, Mariangel Fedrizzi, Mihail Codrescu, Eelco
+  Doornbos, Christian Siemes, Sean Bruinsma, Frederic Pitout, and Adam Kubaryk.
+\newblock Comparison of empirical and theoretical models of the thermospheric
+  density enhancement during the 3--4 {February} 2022 geomagnetic storm.
+\newblock \emph{Space Weather}, 21\penalty0 (9):\penalty0 e2023SW003521, 2023.
+\newblock \doi{10.1029/2023SW003521}.
+
+\bibitem[Picone et~al.(2002)Picone, Hedin, Drob, and Aikin]{picone2002}
+J.~M. Picone, A.~E. Hedin, D.~P. Drob, and A.~C. Aikin.
+\newblock {NRLMSISE-00} empirical model of the atmosphere: Statistical
+  comparisons and scientific issues.
+\newblock \emph{Journal of Geophysical Research: Space Physics}, 107\penalty0
+  (A12):\penalty0 1468, 2002.
+\newblock \doi{10.1029/2002JA009430}.
+
+\bibitem[Shambaugh(2024)]{shambaugh2024}
+W.~Scott Shambaugh.
+\newblock Doing battle with the sun: Lessons from {LEO} and operating a
+  satellite constellation in the elevated atmospheric drag environment of solar
+  cycle 25.
+\newblock Preprint, arXiv:2406.08342v1 (4S Symposium 2024), 2024.
+\newblock URL \url{https://arxiv.org/abs/2406.08342}.
+
+\end{thebibliography}
+\end{document}

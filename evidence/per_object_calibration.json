@@ -1,0 +1,2570 @@
+{
+  "generated_by": "scripts/run_per_object_calibration.py",
+  "sources": {
+    "gp_history": "gp_history_decayed_2022-010__20260816T162507Z.json",
+    "satcat": "satcat_2022-010__20260816T162507Z.json",
+    "note": "Account-restricted Space-Track payloads under data/private/spacetrack/. Named for provenance; their contents are not reproduced here."
+  },
+  "object_counts": {
+    "tracks": 12,
+    "calibration_objects": 10,
+    "payloads_in_calibration": 6,
+    "debris_in_calibration": 4,
+    "debris_labels": [
+      "2022-010T",
+      "2022-010U",
+      "2022-010V",
+      "2022-010W"
+    ]
+  },
+  "grid": {
+    "n_points": 61,
+    "minimum_m2_kg": 0.004000000000000002,
+    "maximum_m2_kg": 0.49999999999999994,
+    "propagations": 732
+  },
+  "initial_state_sources": "sgp4_tle",
+  "observations": [
+    {
+      "norad_id": 51456,
+      "object_id": "2022-010A",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-06",
+      "nominal_instant_utc": "2022-02-06T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-05T19:00:34.470432+00:00",
+      "last_element_epoch_utc": "2022-02-06T14:12:31.349664+00:00",
+      "observed_decay_days": 0.7079343699999999,
+      "tracked_span_days": 0.7999638800000001,
+      "quantisation_relative_half_width": 0.7062801598402406,
+      "last_element_after_nominal_instant": true,
+      "n_elements": 8
+    },
+    {
+      "norad_id": 51457,
+      "object_id": "2022-010B",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-08",
+      "nominal_instant_utc": "2022-02-08T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-05T19:02:34.022112+00:00",
+      "last_element_epoch_utc": "2022-02-06T00:00:00.999648+00:00",
+      "observed_decay_days": 2.70655067,
+      "tracked_span_days": 0.20656223999999998,
+      "quantisation_relative_half_width": 0.18473698111109074,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 4
+    },
+    {
+      "norad_id": 51458,
+      "object_id": "2022-010C",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-06",
+      "nominal_instant_utc": "2022-02-06T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-05T16:10:42.251232+00:00",
+      "last_element_epoch_utc": "2022-02-06T00:00:00.999648+00:00",
+      "observed_decay_days": 0.8258998700000001,
+      "tracked_span_days": 0.32591144,
+      "quantisation_relative_half_width": 0.6054002648044974,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 3
+    },
+    {
+      "norad_id": 51459,
+      "object_id": "2022-010D",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-07",
+      "nominal_instant_utc": "2022-02-07T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-05T17:36:27.058464+00:00",
+      "last_element_epoch_utc": "2022-02-06T05:31:13.713312+00:00",
+      "observed_decay_days": 1.76635349,
+      "tracked_span_days": 0.49637332,
+      "quantisation_relative_half_width": 0.2830690475211731,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 3
+    },
+    {
+      "norad_id": 51466,
+      "object_id": "2022-010L",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-09",
+      "nominal_instant_utc": "2022-02-09T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-07T14:00:01.000224+00:00",
+      "last_element_epoch_utc": "2022-02-08T11:08:52.790496+00:00",
+      "observed_decay_days": 1.9166550900000001,
+      "tracked_span_days": 0.88115498,
+      "quantisation_relative_half_width": 0.2608711408790822,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 3
+    },
+    {
+      "norad_id": 51470,
+      "object_id": "2022-010Q",
+      "object_class": "PAYLOAD",
+      "object_name": "STARLINK-3XXX",
+      "decay_date": "2022-02-12",
+      "nominal_instant_utc": "2022-02-12T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-08T02:00:01.000224+00:00",
+      "last_element_epoch_utc": "2022-02-12T15:46:47.453088+00:00",
+      "observed_decay_days": 4.41665509,
+      "tracked_span_days": 4.57414876,
+      "quantisation_relative_half_width": 0.11320784390252217,
+      "last_element_after_nominal_instant": true,
+      "n_elements": 22
+    },
+    {
+      "norad_id": 51473,
+      "object_id": "2022-010T",
+      "object_class": "DEBRIS",
+      "object_name": "FALCON 9 DEB",
+      "decay_date": "2022-02-16",
+      "nominal_instant_utc": "2022-02-16T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-08T15:48:41.996160+00:00",
+      "last_element_epoch_utc": "2022-02-15T09:09:45.988128+00:00",
+      "observed_decay_days": 7.8411806,
+      "tracked_span_days": 6.72296287,
+      "quantisation_relative_half_width": 0.06376590790422554,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 18
+    },
+    {
+      "norad_id": 51474,
+      "object_id": "2022-010U",
+      "object_class": "DEBRIS",
+      "object_name": "FALCON 9 DEB",
+      "decay_date": "2022-02-16",
+      "nominal_instant_utc": "2022-02-16T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-08T14:22:12.168480+00:00",
+      "last_element_epoch_utc": "2022-02-15T15:16:49.165824+00:00",
+      "observed_decay_days": 7.90124805,
+      "tracked_span_days": 7.0379282100000005,
+      "quantisation_relative_half_width": 0.06328114202160759,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 21
+    },
+    {
+      "norad_id": 51475,
+      "object_id": "2022-010V",
+      "object_class": "DEBRIS",
+      "object_name": "FALCON 9 DEB",
+      "decay_date": "2022-02-14",
+      "nominal_instant_utc": "2022-02-14T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-08T15:44:00.799584+00:00",
+      "last_element_epoch_utc": "2022-02-14T13:42:49.992480+00:00",
+      "observed_decay_days": 5.84443519,
+      "tracked_span_days": 5.91584714,
+      "quantisation_relative_half_width": 0.08555146626581037,
+      "last_element_after_nominal_instant": true,
+      "n_elements": 15
+    },
+    {
+      "norad_id": 51476,
+      "object_id": "2022-010W",
+      "object_class": "DEBRIS",
+      "object_name": "FALCON 9 DEB",
+      "decay_date": "2022-02-16",
+      "nominal_instant_utc": "2022-02-16T12:00:00+00:00",
+      "first_element_epoch_utc": "2022-02-08T15:44:47.884128+00:00",
+      "last_element_epoch_utc": "2022-02-15T06:02:09.116160+00:00",
+      "observed_decay_days": 7.8438902299999995,
+      "tracked_span_days": 6.59538463,
+      "quantisation_relative_half_width": 0.06374388031179778,
+      "last_element_after_nominal_instant": false,
+      "n_elements": 19
+    }
+  ],
+  "observation_summary": {
+    "min_days": 0.7079343699999999,
+    "max_days": 7.90124805,
+    "max_relative_half_width": 0.7062801598402406,
+    "last_element_after_nominal": 3
+  },
+  "per_object_fits": [
+    {
+      "norad_id": 51456,
+      "object_id": "2022-010A",
+      "object_class": "PAYLOAD",
+      "n_elements": 8,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 195684.59403883014,
+      "initial_apogee_altitude_m": 268949.5787692629,
+      "observed_decay_days": 0.7079343699999999,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.11453952374280087,
+      "predicted_decay_days": 0.7079343688565973,
+      "residual_days": -1.1434025948275917e-09,
+      "envelope_low_m2_kg": 0.06663099338277934,
+      "envelope_high_m2_kg": 0.4131103467511009,
+      "curve_decay_range_days": [
+        0.17388258901620368,
+        19.916294319733797
+      ],
+      "note": "one parameter against one observation, constrained by 8 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 8.730610773670628
+    },
+    {
+      "norad_id": 51457,
+      "object_id": "2022-010B",
+      "object_class": "PAYLOAD",
+      "n_elements": 4,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 196749.14084268454,
+      "initial_apogee_altitude_m": 309533.9261403084,
+      "observed_decay_days": 2.70655067,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.04632451859912747,
+      "predicted_decay_days": 2.7065506686428713,
+      "residual_days": -1.357128631696014e-09,
+      "envelope_low_m2_kg": 0.03928265084623902,
+      "envelope_high_m2_kg": 0.05651678063388556,
+      "curve_decay_range_days": [
+        0.2584128861805556,
+        30.287881011064815
+      ],
+      "note": "one parameter against one observation, constrained by 4 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 21.586840624369383
+    },
+    {
+      "norad_id": 51458,
+      "object_id": "2022-010C",
+      "object_class": "PAYLOAD",
+      "n_elements": 3,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 208094.42073786538,
+      "initial_apogee_altitude_m": 319073.5937361922,
+      "observed_decay_days": 0.8258998700000001,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.211037805807782,
+      "predicted_decay_days": 0.8258998631189974,
+      "residual_days": -6.881002656555779e-09,
+      "envelope_low_m2_kg": 0.13136316544263085,
+      "envelope_high_m2_kg": null,
+      "curve_decay_range_days": [
+        0.3566064110416667,
+        42.88279824756945
+      ],
+      "note": "one parameter against one observation, constrained by 3 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 4.738487477029697
+    },
+    {
+      "norad_id": 51459,
+      "object_id": "2022-010D",
+      "object_class": "PAYLOAD",
+      "n_elements": 3,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 197173.44188221078,
+      "initial_apogee_altitude_m": 302030.90333202854,
+      "observed_decay_days": 1.76635349,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.06645664534204539,
+      "predicted_decay_days": 1.7663534898534283,
+      "residual_days": -1.4657164371101317e-10,
+      "envelope_low_m2_kg": 0.052126416084726436,
+      "envelope_high_m2_kg": 0.09237901498091265,
+      "curve_decay_range_days": [
+        0.2447726717013889,
+        29.050791356354168
+      ],
+      "note": "one parameter against one observation, constrained by 3 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 15.047404136232048
+    },
+    {
+      "norad_id": 51466,
+      "object_id": "2022-010L",
+      "object_class": "PAYLOAD",
+      "n_elements": 3,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 203611.35139782634,
+      "initial_apogee_altitude_m": 299029.129459315,
+      "observed_decay_days": 1.9166550900000001,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.07320631735154716,
+      "predicted_decay_days": 1.916655093949507,
+      "residual_days": 3.949506943712322e-09,
+      "envelope_low_m2_kg": 0.05831416846575828,
+      "envelope_high_m2_kg": 0.09898880915526567,
+      "curve_decay_range_days": [
+        0.300076091412037,
+        32.560522134386574
+      ],
+      "note": "one parameter against one observation, constrained by 3 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 13.660023290037357
+    },
+    {
+      "norad_id": 51470,
+      "object_id": "2022-010Q",
+      "object_class": "PAYLOAD",
+      "n_elements": 22,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 138206.57921863906,
+      "initial_apogee_altitude_m": 177229.5554837659,
+      "observed_decay_days": 4.41665509,
+      "fitted_inverse_ballistic_coefficient_m2_kg": null,
+      "predicted_decay_days": null,
+      "residual_days": null,
+      "envelope_low_m2_kg": null,
+      "envelope_high_m2_kg": null,
+      "curve_decay_range_days": [
+        0.01864921854166667,
+        0.9235397349884259
+      ],
+      "note": "not fitted: observed 4.4167 d lies outside the computed decay range 0.0186-0.9235 d from this object's own element-0 state (perigee 138.2 km, apogee 177.2 km). No parameter in the grid reproduces this lifetime from this orbit.",
+      "ballistic_coefficient_kg_m2": null
+    },
+    {
+      "norad_id": 51473,
+      "object_id": "2022-010T",
+      "object_class": "DEBRIS",
+      "n_elements": 18,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 202457.56893443875,
+      "initial_apogee_altitude_m": 295085.8480986003,
+      "observed_decay_days": 7.8411806,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.015996777935056987,
+      "predicted_decay_days": 7.8411806853295065,
+      "residual_days": 8.532950612760715e-08,
+      "envelope_low_m2_kg": 0.015043898386532285,
+      "envelope_high_m2_kg": 0.017056861660020024,
+      "curve_decay_range_days": [
+        0.2784112982175926,
+        30.89644835935185
+      ],
+      "note": "one parameter against one observation, constrained by 18 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 62.5125887262895
+    },
+    {
+      "norad_id": 51474,
+      "object_id": "2022-010U",
+      "object_class": "DEBRIS",
+      "n_elements": 21,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 201679.1313375691,
+      "initial_apogee_altitude_m": 302085.4696279401,
+      "observed_decay_days": 7.90124805,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.016656982649489532,
+      "predicted_decay_days": 7.901248043958137,
+      "residual_days": -6.041863009897952e-09,
+      "envelope_low_m2_kg": 0.015672301166932343,
+      "envelope_high_m2_kg": 0.017758091267390915,
+      "curve_decay_range_days": [
+        0.2926727996412037,
+        32.30860979130787
+      ],
+      "note": "one parameter against one observation, constrained by 21 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 60.03488273013515
+    },
+    {
+      "norad_id": 51475,
+      "object_id": "2022-010V",
+      "object_class": "DEBRIS",
+      "n_elements": 15,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 200954.82986321487,
+      "initial_apogee_altitude_m": 288657.165627962,
+      "observed_decay_days": 5.84443519,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.019288439878887082,
+      "predicted_decay_days": 5.8444352305721186,
+      "residual_days": 4.057211899777258e-08,
+      "envelope_low_m2_kg": 0.017768960695919118,
+      "envelope_high_m2_kg": 0.021143660251407664,
+      "curve_decay_range_days": [
+        0.25395544660879626,
+        27.92998245322917
+      ],
+      "note": "one parameter against one observation, constrained by 15 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 51.84452481792419
+    },
+    {
+      "norad_id": 51476,
+      "object_id": "2022-010W",
+      "object_class": "DEBRIS",
+      "n_elements": 19,
+      "element_index": 0,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 200768.8744701324,
+      "initial_apogee_altitude_m": 292419.37972105015,
+      "observed_decay_days": 7.8438902299999995,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.014949893388311373,
+      "predicted_decay_days": 7.8438902232978585,
+      "residual_days": -6.702141064351963e-09,
+      "envelope_low_m2_kg": 0.014061717709344423,
+      "envelope_high_m2_kg": 0.015944251026049676,
+      "curve_decay_range_days": [
+        0.2637445725810185,
+        28.907054286967593
+      ],
+      "note": "one parameter against one observation, constrained by 19 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 66.89010911488195
+    }
+  ],
+  "leading_element_variants": [
+    {
+      "norad_id": 51459,
+      "object_id": "2022-010D",
+      "object_class": "PAYLOAD",
+      "n_elements": 3,
+      "element_index": 1,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 225198.94956102688,
+      "initial_apogee_altitude_m": 330257.79091097973,
+      "observed_decay_days": 1.49998843,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.1807559376374047,
+      "predicted_decay_days": 1.4999884322294326,
+      "residual_days": 2.229432638500839e-09,
+      "envelope_low_m2_kg": 0.13683471096230523,
+      "envelope_high_m2_kg": 0.2694159039023768,
+      "curve_decay_range_days": [
+        0.5403164605787036,
+        44.48195643527777
+      ],
+      "note": "one parameter against one observation, constrained by 3 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 5.532321721049042,
+      "apogee_minus_published_insertion_m": -7742.209089020267,
+      "leading_rise_m": 28126.197628883645
+    },
+    {
+      "norad_id": 51470,
+      "object_id": "2022-010Q",
+      "object_class": "PAYLOAD",
+      "n_elements": 22,
+      "element_index": 1,
+      "initial_state_source": "sgp4_tle",
+      "initial_perigee_altitude_m": 191863.2151245512,
+      "initial_apogee_altitude_m": 251394.42276459467,
+      "observed_decay_days": 4.1055842,
+      "fitted_inverse_ballistic_coefficient_m2_kg": 0.014954972141821761,
+      "predicted_decay_days": 4.105584195551628,
+      "residual_days": -4.448372337151341e-09,
+      "envelope_low_m2_kg": 0.013255798420931435,
+      "envelope_high_m2_kg": 0.017190445109856886,
+      "curve_decay_range_days": [
+        0.1476743727662037,
+        14.984540913530092
+      ],
+      "note": "one parameter against one observation, constrained by 22 element sets defining the initial state and the catalogued decay day; residual is zero by construction",
+      "ballistic_coefficient_kg_m2": 66.8673930326816,
+      "apogee_minus_published_insertion_m": -86605.57723540533,
+      "leading_rise_m": 63910.75159336999
+    }
+  ],
+  "class_separation": {
+    "separated": true,
+    "payload_range_m2_kg": [
+      0.04632451859912747,
+      0.211037805807782
+    ],
+    "debris_range_m2_kg": [
+      0.014949893388311373,
+      0.019288439878887082
+    ],
+    "payload_median_m2_kg": 0.07320631735154716,
+    "debris_median_m2_kg": 0.016656982649489532,
+    "verdict": "The two classes SEPARATE CLEANLY. Payload fits span 0.046325-0.211038 m^2/kg and debris fits span 0.014950-0.019288 m^2/kg, with no overlap. The combined fit was therefore averaging two populations and its mean describes neither, which is a real defect in the shared estimate regardless of what causes the separation.\n\nATTITUDE IS NOT RULED OUT, and this document does not rule it out. evidence/FACETED_AERODYNAMICS.md sweeps ONE unchanged geometry through attitude and obtains 0.0013-0.0850 m^2/kg, which contains the whole debris range and most of the payload range. No attitude was observed for any object here: the class label is the only discriminator in evidence, and class correlates with the separation without being shown to cause it. A tumbling upper-stage body and a commanded spacecraft differ in attitude AND in mass, area and shape at the same time, and this fit cannot separate them. The honest reading is that the previously published attribution of the whole spread to attitude dispersion is UNSUPPORTED, not that it is refuted and replaced by a class effect."
+  },
+  "by_class": {
+    "payload": {
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.08350737827314156,
+        "n_observations": 6,
+        "labels": [
+          "2022-010A",
+          "2022-010B",
+          "2022-010C",
+          "2022-010D",
+          "2022-010L",
+          "2022-010Q"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010A",
+            0.967453851624248
+          ],
+          [
+            "2022-010B",
+            1.4787689751633757
+          ],
+          [
+            "2022-010C",
+            2.1045908825315767
+          ],
+          [
+            "2022-010D",
+            1.4029299857548603
+          ],
+          [
+            "2022-010L",
+            1.677085802936473
+          ],
+          [
+            "2022-010Q",
+            0.05743633157489527
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010A",
+            0.2595194816242481
+          ],
+          [
+            "2022-010B",
+            -1.2277816948366242
+          ],
+          [
+            "2022-010C",
+            1.2786910125315765
+          ],
+          [
+            "2022-010D",
+            -0.3634235042451397
+          ],
+          [
+            "2022-010L",
+            -0.2395692870635271
+          ],
+          [
+            "2022-010Q",
+            -4.359218758425104
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 22.40210722759469,
+        "rmse_days": 1.9322744468455946,
+        "prediction_spread_days": 2.0471545509566815,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 13,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 6 objects with DIFFERENT initial states; modelled decay spans 2.0472 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010A",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.08176457992308425,
+            "predicted_decay_days": 0.9879747028972002,
+            "observed_decay_days": 0.7079343699999999,
+            "residual_days": 0.2800403328972003,
+            "relative_residual": 0.3955738621606977,
+            "baseline_predicted_decay_days": 2.326422842,
+            "baseline_residual_days": 1.6184884720000001
+          },
+          {
+            "label": "2022-010B",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.10279763774109897,
+            "predicted_decay_days": 1.202957957602499,
+            "observed_decay_days": 2.70655067,
+            "residual_days": -1.503592712397501,
+            "relative_residual": -0.5555383570179017,
+            "baseline_predicted_decay_days": 1.926699582,
+            "baseline_residual_days": -0.779851088
+          },
+          {
+            "label": "2022-010C",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.06309035744644254,
+            "predicted_decay_days": 2.805127044161717,
+            "observed_decay_days": 0.8258998700000001,
+            "residual_days": 1.979227174161717,
+            "relative_residual": 2.396449310691521,
+            "baseline_predicted_decay_days": 2.302829742,
+            "baseline_residual_days": 1.476929872
+          },
+          {
+            "label": "2022-010D",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.0885380472299196,
+            "predicted_decay_days": 1.3223379328293248,
+            "observed_decay_days": 1.76635349,
+            "residual_days": -0.4440155571706752,
+            "relative_residual": -0.25137412170577206,
+            "baseline_predicted_decay_days": 2.114739018,
+            "baseline_residual_days": 0.3483855279999999
+          },
+          {
+            "label": "2022-010L",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.08778131523754536,
+            "predicted_decay_days": 1.5961718923473693,
+            "observed_decay_days": 1.9166550900000001,
+            "residual_days": -0.3204831976526308,
+            "relative_residual": -0.16720963480843637,
+            "baseline_predicted_decay_days": 2.0846786980000003,
+            "baseline_residual_days": 0.16802360800000016
+          },
+          {
+            "label": "2022-010Q",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.08585812543308764,
+            "predicted_decay_days": 0.05581949810219678,
+            "observed_decay_days": 4.41665509,
+            "residual_days": -4.3608355918978035,
+            "relative_residual": -0.9873615899442588,
+            "baseline_predicted_decay_days": 1.584678698,
+            "baseline_residual_days": -2.8319763919999996
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.08350737827314156,
+          "n_observations": 6,
+          "labels": [
+            "2022-010A",
+            "2022-010B",
+            "2022-010C",
+            "2022-010D",
+            "2022-010L",
+            "2022-010Q"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010A",
+              0.967453851624248
+            ],
+            [
+              "2022-010B",
+              1.4787689751633757
+            ],
+            [
+              "2022-010C",
+              2.1045908825315767
+            ],
+            [
+              "2022-010D",
+              1.4029299857548603
+            ],
+            [
+              "2022-010L",
+              1.677085802936473
+            ],
+            [
+              "2022-010Q",
+              0.05743633157489527
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010A",
+              0.2595194816242481
+            ],
+            [
+              "2022-010B",
+              -1.2277816948366242
+            ],
+            [
+              "2022-010C",
+              1.2786910125315765
+            ],
+            [
+              "2022-010D",
+              -0.3634235042451397
+            ],
+            [
+              "2022-010L",
+              -0.2395692870635271
+            ],
+            [
+              "2022-010Q",
+              -4.359218758425104
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 22.40210722759469,
+          "rmse_days": 1.9322744468455946,
+          "prediction_spread_days": 2.0471545509566815,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 13,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 6 objects with DIFFERENT initial states; modelled decay spans 2.0472 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 1.9322744468455946,
+        "out_of_sample_rmse_days": 2.0645136713164085,
+        "out_of_sample_to_in_sample_ratio": 1.0684370818476083,
+        "arithmetic_identity_ratio": 1.2,
+        "arithmetic_identity_relative_deviation": 0.10963576512699302,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 1.5043652700318566,
+        "skill_score": -0.8833408607279913,
+        "fitted_spread_m2_kg": [
+          0.06309035744644254,
+          0.10279763774109897
+        ],
+        "prediction_spread_days": 2.0471545509566815,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 2.0645 d over in-sample 1.9323 d is a ratio of 1.0684 against the identity value 1.2000, a deviation of 10.96%. The model's prediction is no longer a constant across objects \u2014 it spans 2.0472 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is -0.8833 (baseline RMSE 1.5044 d)."
+      }
+    },
+    "debris": {
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.01651142272983742,
+        "n_observations": 4,
+        "labels": [
+          "2022-010T",
+          "2022-010U",
+          "2022-010V",
+          "2022-010W"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010T",
+            7.590351549436382
+          ],
+          [
+            "2022-010U",
+            7.971397248968265
+          ],
+          [
+            "2022-010V",
+            6.835806821971407
+          ],
+          [
+            "2022-010W",
+            7.084473340958677
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010T",
+            -0.2508290505636186
+          ],
+          [
+            "2022-010U",
+            0.07014919896826477
+          ],
+          [
+            "2022-010V",
+            0.9913716319714077
+          ],
+          [
+            "2022-010W",
+            -0.7594168890413222
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 1.6273678467613877,
+        "rmse_days": 0.637841643113984,
+        "prediction_spread_days": 1.135590426996858,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 12,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 4 objects with DIFFERENT initial states; modelled decay spans 1.1356 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010T",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.01670776829174822,
+            "predicted_decay_days": 7.498781741620496,
+            "observed_decay_days": 7.8411806,
+            "residual_days": -0.34239885837950457,
+            "relative_residual": -0.043666748139878905,
+            "baseline_predicted_decay_days": 7.196524489999999,
+            "baseline_residual_days": -0.6446561100000014
+          },
+          {
+            "label": "2022-010U",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.016454453414869653,
+            "predicted_decay_days": 7.999191409402228,
+            "observed_decay_days": 7.90124805,
+            "residual_days": 0.09794335940222787,
+            "relative_residual": 0.012395935272811472,
+            "baseline_predicted_decay_days": 7.1765020066666665,
+            "baseline_residual_days": -0.7247460433333339
+          },
+          {
+            "label": "2022-010V",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.01589397319136836,
+            "predicted_decay_days": 7.107365350152399,
+            "observed_decay_days": 5.84443519,
+            "residual_days": 1.2629301601523997,
+            "relative_residual": 0.21609105398470502,
+            "baseline_predicted_decay_days": 7.862106293333333,
+            "baseline_residual_days": 2.017671103333334
+          },
+          {
+            "label": "2022-010W",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.017043422712767913,
+            "predicted_decay_days": 6.857136844691879,
+            "observed_decay_days": 7.8438902299999995,
+            "residual_days": -0.9867533853081207,
+            "relative_residual": -0.12579897938068427,
+            "baseline_predicted_decay_days": 7.19562128,
+            "baseline_residual_days": -0.6482689499999994
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.01651142272983742,
+          "n_observations": 4,
+          "labels": [
+            "2022-010T",
+            "2022-010U",
+            "2022-010V",
+            "2022-010W"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010T",
+              7.590351549436382
+            ],
+            [
+              "2022-010U",
+              7.971397248968265
+            ],
+            [
+              "2022-010V",
+              6.835806821971407
+            ],
+            [
+              "2022-010W",
+              7.084473340958677
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010T",
+              -0.2508290505636186
+            ],
+            [
+              "2022-010U",
+              0.07014919896826477
+            ],
+            [
+              "2022-010V",
+              0.9913716319714077
+            ],
+            [
+              "2022-010W",
+              -0.7594168890413222
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 1.6273678467613877,
+          "rmse_days": 0.637841643113984,
+          "prediction_spread_days": 1.135590426996858,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 12,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 4 objects with DIFFERENT initial states; modelled decay spans 1.1356 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 0.637841643113984,
+        "out_of_sample_rmse_days": 0.820899615164696,
+        "out_of_sample_to_in_sample_ratio": 1.2869959558567097,
+        "arithmetic_identity_ratio": 1.3333333333333333,
+        "arithmetic_identity_relative_deviation": 0.03475303310746769,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 1.1653419712951336,
+        "skill_score": 0.5037810706995394,
+        "fitted_spread_m2_kg": [
+          0.01589397319136836,
+          0.017043422712767913
+        ],
+        "prediction_spread_days": 1.135590426996858,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 0.8209 d over in-sample 0.6378 d is a ratio of 1.2870 against the identity value 1.3333, a deviation of 3.48%. The model's prediction is no longer a constant across objects \u2014 it spans 1.1356 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is +0.5038 (baseline RMSE 1.1653 d)."
+      }
+    },
+    "combined": {
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.032009733355561516,
+        "n_observations": 10,
+        "labels": [
+          "2022-010A",
+          "2022-010B",
+          "2022-010C",
+          "2022-010D",
+          "2022-010L",
+          "2022-010Q",
+          "2022-010T",
+          "2022-010U",
+          "2022-010V",
+          "2022-010W"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010A",
+            2.5442339717633105
+          ],
+          [
+            "2022-010B",
+            3.9662789456789964
+          ],
+          [
+            "2022-010C",
+            5.596899474187031
+          ],
+          [
+            "2022-010D",
+            3.7452607160545712
+          ],
+          [
+            "2022-010L",
+            4.258209685679027
+          ],
+          [
+            "2022-010Q",
+            0.1288773276905049
+          ],
+          [
+            "2022-010T",
+            3.9546507764876666
+          ],
+          [
+            "2022-010U",
+            4.147632198882268
+          ],
+          [
+            "2022-010V",
+            3.590201232710993
+          ],
+          [
+            "2022-010W",
+            3.7094880428550283
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010A",
+            1.8362996017633106
+          ],
+          [
+            "2022-010B",
+            1.2597282756789965
+          ],
+          [
+            "2022-010C",
+            4.770999604187031
+          ],
+          [
+            "2022-010D",
+            1.9789072260545713
+          ],
+          [
+            "2022-010L",
+            2.3415545956790274
+          ],
+          [
+            "2022-010Q",
+            -4.287777762309495
+          ],
+          [
+            "2022-010T",
+            -3.886529823512334
+          ],
+          [
+            "2022-010U",
+            -3.7536158511177327
+          ],
+          [
+            "2022-010V",
+            -2.2542339572890064
+          ],
+          [
+            "2022-010W",
+            -4.134402187144971
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 106.87493685804355,
+        "rmse_days": 3.269173241938144,
+        "prediction_spread_days": 5.4680221464965255,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 14,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 10 objects with DIFFERENT initial states; modelled decay spans 5.4680 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010A",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.030871904512888976,
+            "predicted_decay_days": 2.6412700592399356,
+            "observed_decay_days": 0.7079343699999999,
+            "residual_days": 1.9333356892399358,
+            "relative_residual": 2.7309532792424474,
+            "baseline_predicted_decay_days": 4.56254092,
+            "baseline_residual_days": 3.85460655
+          },
+          {
+            "label": "2022-010B",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.030695911838890127,
+            "predicted_decay_days": 4.142414160798015,
+            "observed_decay_days": 2.70655067,
+            "residual_days": 1.4358634907980155,
+            "relative_residual": 0.5305141731553156,
+            "baseline_predicted_decay_days": 4.3404724422222225,
+            "baseline_residual_days": 1.6339217722222226
+          },
+          {
+            "label": "2022-010C",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.025836977873644265,
+            "predicted_decay_days": 6.851372317587204,
+            "observed_decay_days": 0.8258998700000001,
+            "residual_days": 6.025472447587204,
+            "relative_residual": 7.295645230682993,
+            "baseline_predicted_decay_days": 4.549433642222223,
+            "baseline_residual_days": 3.7235337722222224
+          },
+          {
+            "label": "2022-010D",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.030065784824739934,
+            "predicted_decay_days": 4.00280497827933,
+            "observed_decay_days": 1.76635349,
+            "residual_days": 2.2364514882793296,
+            "relative_residual": 1.2661403852290798,
+            "baseline_predicted_decay_days": 4.444938795555555,
+            "baseline_residual_days": 2.678585305555555
+          },
+          {
+            "label": "2022-010L",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.029612806005594988,
+            "predicted_decay_days": 4.5729383170540485,
+            "observed_decay_days": 1.9166550900000001,
+            "residual_days": 2.6562832270540486,
+            "relative_residual": 1.3858952718791195,
+            "baseline_predicted_decay_days": 4.428238617777778,
+            "baseline_residual_days": 2.511583527777778
+          },
+          {
+            "label": "2022-010Q",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03209320309230087,
+            "predicted_decay_days": 0.12865908267449977,
+            "observed_decay_days": 4.41665509,
+            "residual_days": -4.2879960073255,
+            "relative_residual": -0.970869565303887,
+            "baseline_predicted_decay_days": 4.15046084,
+            "baseline_residual_days": -0.26619424999999985
+          },
+          {
+            "label": "2022-010T",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03689732802524245,
+            "predicted_decay_days": 3.456226698013676,
+            "observed_decay_days": 7.8411806,
+            "residual_days": -4.384953901986324,
+            "relative_residual": -0.5592211333566688,
+            "baseline_predicted_decay_days": 3.7699580055555555,
+            "baseline_residual_days": -4.0712225944444445
+          },
+          {
+            "label": "2022-010U",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03715387084962805,
+            "predicted_decay_days": 3.59723891549104,
+            "observed_decay_days": 7.90124805,
+            "residual_days": -4.304009134508961,
+            "relative_residual": -0.5447252266063158,
+            "baseline_predicted_decay_days": 3.7632838444444445,
+            "baseline_residual_days": -4.137964205555556
+          },
+          {
+            "label": "2022-010V",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03398913981978255,
+            "predicted_decay_days": 3.397160085814768,
+            "observed_decay_days": 5.84443519,
+            "residual_days": -2.4472751041852314,
+            "relative_residual": -0.41873594703772077,
+            "baseline_predicted_decay_days": 3.991818606666667,
+            "baseline_residual_days": -1.8526165833333326
+          },
+          {
+            "label": "2022-010W",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03679447178253245,
+            "predicted_decay_days": 3.2625469283497264,
+            "observed_decay_days": 7.8438902299999995,
+            "residual_days": -4.581343301650273,
+            "relative_residual": -0.584065198175303,
+            "baseline_predicted_decay_days": 3.7696569355555556,
+            "baseline_residual_days": -4.0742332944444435
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.032009733355561516,
+          "n_observations": 10,
+          "labels": [
+            "2022-010A",
+            "2022-010B",
+            "2022-010C",
+            "2022-010D",
+            "2022-010L",
+            "2022-010Q",
+            "2022-010T",
+            "2022-010U",
+            "2022-010V",
+            "2022-010W"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010A",
+              2.5442339717633105
+            ],
+            [
+              "2022-010B",
+              3.9662789456789964
+            ],
+            [
+              "2022-010C",
+              5.596899474187031
+            ],
+            [
+              "2022-010D",
+              3.7452607160545712
+            ],
+            [
+              "2022-010L",
+              4.258209685679027
+            ],
+            [
+              "2022-010Q",
+              0.1288773276905049
+            ],
+            [
+              "2022-010T",
+              3.9546507764876666
+            ],
+            [
+              "2022-010U",
+              4.147632198882268
+            ],
+            [
+              "2022-010V",
+              3.590201232710993
+            ],
+            [
+              "2022-010W",
+              3.7094880428550283
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010A",
+              1.8362996017633106
+            ],
+            [
+              "2022-010B",
+              1.2597282756789965
+            ],
+            [
+              "2022-010C",
+              4.770999604187031
+            ],
+            [
+              "2022-010D",
+              1.9789072260545713
+            ],
+            [
+              "2022-010L",
+              2.3415545956790274
+            ],
+            [
+              "2022-010Q",
+              -4.287777762309495
+            ],
+            [
+              "2022-010T",
+              -3.886529823512334
+            ],
+            [
+              "2022-010U",
+              -3.7536158511177327
+            ],
+            [
+              "2022-010V",
+              -2.2542339572890064
+            ],
+            [
+              "2022-010W",
+              -4.134402187144971
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 106.87493685804355,
+          "rmse_days": 3.269173241938144,
+          "prediction_spread_days": 5.4680221464965255,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 14,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 10 objects with DIFFERENT initial states; modelled decay spans 5.4680 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 3.269173241938144,
+        "out_of_sample_rmse_days": 3.705137674963581,
+        "out_of_sample_to_in_sample_ratio": 1.1333561731855402,
+        "arithmetic_identity_ratio": 1.1111111111111112,
+        "arithmetic_identity_relative_deviation": 0.0200205558669861,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 3.141262366042915,
+        "skill_score": -0.3912343038871968,
+        "fitted_spread_m2_kg": [
+          0.025836977873644265,
+          0.03715387084962805
+        ],
+        "prediction_spread_days": 5.4680221464965255,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 3.7051 d over in-sample 3.2692 d is a ratio of 1.1334 against the identity value 1.1111, a deviation of 2.00%. The model's prediction is no longer a constant across objects \u2014 it spans 5.4680 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is -0.3912 (baseline RMSE 3.1413 d)."
+      }
+    }
+  },
+  "by_class_fitted_subset_sensitivity": {
+    "payload": {
+      "selection_disclosure": "Outcome-selected sensitivity subset excluding objects whose individual inversion failed on the [0.004, 0.5] m^2/kg grid (2022-010Q); NOT primary population CV.",
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.08585812543308764,
+        "n_observations": 5,
+        "labels": [
+          "2022-010A",
+          "2022-010B",
+          "2022-010C",
+          "2022-010D",
+          "2022-010L"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010A",
+            0.9413080449434774
+          ],
+          [
+            "2022-010B",
+            1.4378830681480488
+          ],
+          [
+            "2022-010C",
+            2.0450703154020866
+          ],
+          [
+            "2022-010D",
+            1.3644394398854987
+          ],
+          [
+            "2022-010L",
+            1.6314590922572083
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010A",
+            0.2333736749434775
+          ],
+          [
+            "2022-010B",
+            -1.2686676018519512
+          ],
+          [
+            "2022-010C",
+            1.2191704454020864
+          ],
+          [
+            "2022-010D",
+            -0.4019140501145013
+          ],
+          [
+            "2022-010L",
+            -0.2851959977427918
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 3.393228991895275,
+        "rmse_days": 0.823799610572289,
+        "prediction_spread_days": 1.1037622704586092,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 13,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 5 objects with DIFFERENT initial states; modelled decay spans 1.1038 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010A",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.08355990340776001,
+            "predicted_decay_days": 0.9668486425125427,
+            "observed_decay_days": 0.7079343699999999,
+            "residual_days": 0.25891427251254273,
+            "relative_residual": 0.3657320275501566,
+            "baseline_predicted_decay_days": 1.80386478,
+            "baseline_residual_days": 1.0959304100000002
+          },
+          {
+            "label": "2022-010B",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.10537291549009468,
+            "predicted_decay_days": 1.1736812241199817,
+            "observed_decay_days": 2.70655067,
+            "residual_days": -1.5328694458800183,
+            "relative_residual": -0.5663553477386102,
+            "baseline_predicted_decay_days": 1.304210705,
+            "baseline_residual_days": -1.402339965
+          },
+          {
+            "label": "2022-010C",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.06388261940192361,
+            "predicted_decay_days": 2.7687778765023556,
+            "observed_decay_days": 0.8258998700000001,
+            "residual_days": 1.9428780065023554,
+            "relative_residual": 2.35243771923872,
+            "baseline_predicted_decay_days": 1.774373405,
+            "baseline_residual_days": 0.9484735349999999
+          },
+          {
+            "label": "2022-010D",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.09084719835682743,
+            "predicted_decay_days": 1.2880725462035651,
+            "observed_decay_days": 1.76635349,
+            "residual_days": -0.4782809437964348,
+            "relative_residual": -0.2707730624159691,
+            "baseline_predicted_decay_days": 1.53926,
+            "baseline_residual_days": -0.2270934899999999
+          },
+          {
+            "label": "2022-010L",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.09021818900457108,
+            "predicted_decay_days": 1.5536067522893717,
+            "observed_decay_days": 1.9166550900000001,
+            "residual_days": -0.3630483377106284,
+            "relative_residual": -0.1894176681056519,
+            "baseline_predicted_decay_days": 1.5016846,
+            "baseline_residual_days": -0.4149704900000002
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.08585812543308764,
+          "n_observations": 5,
+          "labels": [
+            "2022-010A",
+            "2022-010B",
+            "2022-010C",
+            "2022-010D",
+            "2022-010L"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010A",
+              0.9413080449434774
+            ],
+            [
+              "2022-010B",
+              1.4378830681480488
+            ],
+            [
+              "2022-010C",
+              2.0450703154020866
+            ],
+            [
+              "2022-010D",
+              1.3644394398854987
+            ],
+            [
+              "2022-010L",
+              1.6314590922572083
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010A",
+              0.2333736749434775
+            ],
+            [
+              "2022-010B",
+              -1.2686676018519512
+            ],
+            [
+              "2022-010C",
+              1.2191704454020864
+            ],
+            [
+              "2022-010D",
+              -0.4019140501145013
+            ],
+            [
+              "2022-010L",
+              -0.2851959977427918
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 3.393228991895275,
+          "rmse_days": 0.823799610572289,
+          "prediction_spread_days": 1.1037622704586092,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 13,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 5 objects with DIFFERENT initial states; modelled decay spans 1.1038 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 0.823799610572289,
+        "out_of_sample_rmse_days": 1.1447320248413635,
+        "out_of_sample_to_in_sample_ratio": 1.3895758266335239,
+        "arithmetic_identity_ratio": 1.25,
+        "arithmetic_identity_relative_deviation": 0.11166066130681909,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 0.9263902901440176,
+        "skill_score": -0.526931929546054,
+        "fitted_spread_m2_kg": [
+          0.06388261940192361,
+          0.10537291549009468
+        ],
+        "prediction_spread_days": 1.1037622704586092,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 1.1447 d over in-sample 0.8238 d is a ratio of 1.3896 against the identity value 1.2500, a deviation of 11.17%. The model's prediction is no longer a constant across objects \u2014 it spans 1.1038 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is -0.5269 (baseline RMSE 0.9264 d)."
+      }
+    },
+    "debris": {
+      "selection_disclosure": "Outcome-selected sensitivity subset excluding objects whose individual inversion failed on the [0.004, 0.5] m^2/kg grid (2022-010Q); NOT primary population CV.",
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.01651142272983742,
+        "n_observations": 4,
+        "labels": [
+          "2022-010T",
+          "2022-010U",
+          "2022-010V",
+          "2022-010W"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010T",
+            7.590351549436382
+          ],
+          [
+            "2022-010U",
+            7.971397248968265
+          ],
+          [
+            "2022-010V",
+            6.835806821971407
+          ],
+          [
+            "2022-010W",
+            7.084473340958677
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010T",
+            -0.2508290505636186
+          ],
+          [
+            "2022-010U",
+            0.07014919896826477
+          ],
+          [
+            "2022-010V",
+            0.9913716319714077
+          ],
+          [
+            "2022-010W",
+            -0.7594168890413222
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 1.6273678467613877,
+        "rmse_days": 0.637841643113984,
+        "prediction_spread_days": 1.135590426996858,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 12,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 4 objects with DIFFERENT initial states; modelled decay spans 1.1356 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010T",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.01670776829174822,
+            "predicted_decay_days": 7.498781741620496,
+            "observed_decay_days": 7.8411806,
+            "residual_days": -0.34239885837950457,
+            "relative_residual": -0.043666748139878905,
+            "baseline_predicted_decay_days": 7.196524489999999,
+            "baseline_residual_days": -0.6446561100000014
+          },
+          {
+            "label": "2022-010U",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.016454453414869653,
+            "predicted_decay_days": 7.999191409402228,
+            "observed_decay_days": 7.90124805,
+            "residual_days": 0.09794335940222787,
+            "relative_residual": 0.012395935272811472,
+            "baseline_predicted_decay_days": 7.1765020066666665,
+            "baseline_residual_days": -0.7247460433333339
+          },
+          {
+            "label": "2022-010V",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.01589397319136836,
+            "predicted_decay_days": 7.107365350152399,
+            "observed_decay_days": 5.84443519,
+            "residual_days": 1.2629301601523997,
+            "relative_residual": 0.21609105398470502,
+            "baseline_predicted_decay_days": 7.862106293333333,
+            "baseline_residual_days": 2.017671103333334
+          },
+          {
+            "label": "2022-010W",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.017043422712767913,
+            "predicted_decay_days": 6.857136844691879,
+            "observed_decay_days": 7.8438902299999995,
+            "residual_days": -0.9867533853081207,
+            "relative_residual": -0.12579897938068427,
+            "baseline_predicted_decay_days": 7.19562128,
+            "baseline_residual_days": -0.6482689499999994
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.01651142272983742,
+          "n_observations": 4,
+          "labels": [
+            "2022-010T",
+            "2022-010U",
+            "2022-010V",
+            "2022-010W"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010T",
+              7.590351549436382
+            ],
+            [
+              "2022-010U",
+              7.971397248968265
+            ],
+            [
+              "2022-010V",
+              6.835806821971407
+            ],
+            [
+              "2022-010W",
+              7.084473340958677
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010T",
+              -0.2508290505636186
+            ],
+            [
+              "2022-010U",
+              0.07014919896826477
+            ],
+            [
+              "2022-010V",
+              0.9913716319714077
+            ],
+            [
+              "2022-010W",
+              -0.7594168890413222
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 1.6273678467613877,
+          "rmse_days": 0.637841643113984,
+          "prediction_spread_days": 1.135590426996858,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 12,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 4 objects with DIFFERENT initial states; modelled decay spans 1.1356 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 0.637841643113984,
+        "out_of_sample_rmse_days": 0.820899615164696,
+        "out_of_sample_to_in_sample_ratio": 1.2869959558567097,
+        "arithmetic_identity_ratio": 1.3333333333333333,
+        "arithmetic_identity_relative_deviation": 0.03475303310746769,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 1.1653419712951336,
+        "skill_score": 0.5037810706995394,
+        "fitted_spread_m2_kg": [
+          0.01589397319136836,
+          0.017043422712767913
+        ],
+        "prediction_spread_days": 1.135590426996858,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 0.8209 d over in-sample 0.6378 d is a ratio of 1.2870 against the identity value 1.3333, a deviation of 3.48%. The model's prediction is no longer a constant across objects \u2014 it spans 1.1356 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is +0.5038 (baseline RMSE 1.1653 d)."
+      }
+    },
+    "combined": {
+      "selection_disclosure": "Outcome-selected sensitivity subset excluding objects whose individual inversion failed on the [0.004, 0.5] m^2/kg grid (2022-010Q); NOT primary population CV.",
+      "shared_fit": {
+        "fitted_inverse_ballistic_coefficient_m2_kg": 0.03209320309230087,
+        "n_observations": 9,
+        "labels": [
+          "2022-010A",
+          "2022-010B",
+          "2022-010C",
+          "2022-010D",
+          "2022-010L",
+          "2022-010T",
+          "2022-010U",
+          "2022-010V",
+          "2022-010W"
+        ],
+        "predicted_decay_days_by_label": [
+          [
+            "2022-010A",
+            2.537390976902637
+          ],
+          [
+            "2022-010B",
+            3.955584732850223
+          ],
+          [
+            "2022-010C",
+            5.583087690467211
+          ],
+          [
+            "2022-010D",
+            3.7349217893931206
+          ],
+          [
+            "2022-010L",
+            4.248090404099471
+          ],
+          [
+            "2022-010T",
+            3.9448174273354093
+          ],
+          [
+            "2022-010U",
+            4.137393293956052
+          ],
+          [
+            "2022-010V",
+            3.5813315345398298
+          ],
+          [
+            "2022-010W",
+            3.7001731463953256
+          ]
+        ],
+        "residual_days_by_label": [
+          [
+            "2022-010A",
+            1.829456606902637
+          ],
+          [
+            "2022-010B",
+            1.2490340628502232
+          ],
+          [
+            "2022-010C",
+            4.757187820467212
+          ],
+          [
+            "2022-010D",
+            1.9685682993931206
+          ],
+          [
+            "2022-010L",
+            2.331435314099471
+          ],
+          [
+            "2022-010T",
+            -3.896363172664591
+          ],
+          [
+            "2022-010U",
+            -3.7638547560439486
+          ],
+          [
+            "2022-010V",
+            -2.26310365546017
+          ],
+          [
+            "2022-010W",
+            -4.143717083604674
+          ]
+        ],
+        "sum_of_squared_residuals_days2": 88.48896332131298,
+        "rmse_days": 3.13561908332333,
+        "prediction_spread_days": 3.0456967135645745,
+        "objective": "sum of squared residuals in decay days, unweighted",
+        "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+        "parameter_bounds_m2_kg": [
+          0.004000000000000002,
+          0.49999999999999994
+        ],
+        "initial_probe_m2_kg": 0.02529346597249362,
+        "convergence_tolerance_log_b": 1e-10,
+        "iterations": 15,
+        "converged": true,
+        "interior": true,
+        "note": "one shared parameter across 9 objects with DIFFERENT initial states; modelled decay spans 3.0457 d across the objects at the fitted value"
+      },
+      "leave_one_out": {
+        "records": [
+          {
+            "label": "2022-010A",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03095291288439959,
+            "predicted_decay_days": 2.6341215702790404,
+            "observed_decay_days": 0.7079343699999999,
+            "residual_days": 1.9261872002790406,
+            "relative_residual": 2.7208556073906127,
+            "baseline_predicted_decay_days": 4.58077664875,
+            "baseline_residual_days": 3.87284227875
+          },
+          {
+            "label": "2022-010B",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.030782550983675022,
+            "predicted_decay_days": 4.130327371594793,
+            "observed_decay_days": 2.70655067,
+            "residual_days": 1.4237767015947926,
+            "relative_residual": 0.5260484192578566,
+            "baseline_predicted_decay_days": 4.33094961125,
+            "baseline_residual_days": 1.6243989412500004
+          },
+          {
+            "label": "2022-010C",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.025946761776771566,
+            "predicted_decay_days": 6.823676604724369,
+            "observed_decay_days": 0.8258998700000001,
+            "residual_days": 5.997776734724369,
+            "relative_residual": 7.262111246880774,
+            "baseline_predicted_decay_days": 4.56603096125,
+            "baseline_residual_days": 3.74013109125
+          },
+          {
+            "label": "2022-010D",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.030147918015855136,
+            "predicted_decay_days": 3.9912304960890537,
+            "observed_decay_days": 1.76635349,
+            "residual_days": 2.224877006089054,
+            "relative_residual": 1.2595876299307756,
+            "baseline_predicted_decay_days": 4.44847425875,
+            "baseline_residual_days": 2.68212076875
+          },
+          {
+            "label": "2022-010L",
+            "object_class": "PAYLOAD",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.02969572446912094,
+            "predicted_decay_days": 4.561015075820084,
+            "observed_decay_days": 1.9166550900000001,
+            "residual_days": 2.644359985820084,
+            "relative_residual": 1.3796744127917577,
+            "baseline_predicted_decay_days": 4.42968655875,
+            "baseline_residual_days": 2.5130314687500004
+          },
+          {
+            "label": "2022-010T",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.037116823356499275,
+            "predicted_decay_days": 3.43749969243796,
+            "observed_decay_days": 7.8411806,
+            "residual_days": -4.40368090756204,
+            "relative_residual": -0.5616094223823949,
+            "baseline_predicted_decay_days": 3.68912087,
+            "baseline_residual_days": -4.15205973
+          },
+          {
+            "label": "2022-010U",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03737899845050846,
+            "predicted_decay_days": 3.576926978110859,
+            "observed_decay_days": 7.90124805,
+            "residual_days": -4.324321071889141,
+            "relative_residual": -0.5472959517944942,
+            "baseline_predicted_decay_days": 3.6816124387499998,
+            "baseline_residual_days": -4.21963561125
+          },
+          {
+            "label": "2022-010V",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03415337987517546,
+            "predicted_decay_days": 3.3822326366041144,
+            "observed_decay_days": 5.84443519,
+            "residual_days": -2.462202553395885,
+            "relative_residual": -0.42129007737288043,
+            "baseline_predicted_decay_days": 3.93871404625,
+            "baseline_residual_days": -1.9057211437499997
+          },
+          {
+            "label": "2022-010W",
+            "object_class": "DEBRIS",
+            "training_fitted_inverse_ballistic_coefficient_m2_kg": 0.03701017626937907,
+            "predicted_decay_days": 3.2452092381283433,
+            "observed_decay_days": 7.8438902299999995,
+            "residual_days": -4.598680991871657,
+            "relative_residual": -0.5862755414760128,
+            "baseline_predicted_decay_days": 3.68878216625,
+            "baseline_residual_days": -4.155108063749999
+          }
+        ],
+        "full_sample_fit": {
+          "fitted_inverse_ballistic_coefficient_m2_kg": 0.03209320309230087,
+          "n_observations": 9,
+          "labels": [
+            "2022-010A",
+            "2022-010B",
+            "2022-010C",
+            "2022-010D",
+            "2022-010L",
+            "2022-010T",
+            "2022-010U",
+            "2022-010V",
+            "2022-010W"
+          ],
+          "predicted_decay_days_by_label": [
+            [
+              "2022-010A",
+              2.537390976902637
+            ],
+            [
+              "2022-010B",
+              3.955584732850223
+            ],
+            [
+              "2022-010C",
+              5.583087690467211
+            ],
+            [
+              "2022-010D",
+              3.7349217893931206
+            ],
+            [
+              "2022-010L",
+              4.248090404099471
+            ],
+            [
+              "2022-010T",
+              3.9448174273354093
+            ],
+            [
+              "2022-010U",
+              4.137393293956052
+            ],
+            [
+              "2022-010V",
+              3.5813315345398298
+            ],
+            [
+              "2022-010W",
+              3.7001731463953256
+            ]
+          ],
+          "residual_days_by_label": [
+            [
+              "2022-010A",
+              1.829456606902637
+            ],
+            [
+              "2022-010B",
+              1.2490340628502232
+            ],
+            [
+              "2022-010C",
+              4.757187820467212
+            ],
+            [
+              "2022-010D",
+              1.9685682993931206
+            ],
+            [
+              "2022-010L",
+              2.331435314099471
+            ],
+            [
+              "2022-010T",
+              -3.896363172664591
+            ],
+            [
+              "2022-010U",
+              -3.7638547560439486
+            ],
+            [
+              "2022-010V",
+              -2.26310365546017
+            ],
+            [
+              "2022-010W",
+              -4.143717083604674
+            ]
+          ],
+          "sum_of_squared_residuals_days2": 88.48896332131298,
+          "rmse_days": 3.13561908332333,
+          "prediction_spread_days": 3.0456967135645745,
+          "objective": "sum of squared residuals in decay days, unweighted",
+          "method": "scipy minimize_scalar, bounded Brent, over ln(B_inv)",
+          "parameter_bounds_m2_kg": [
+            0.004000000000000002,
+            0.49999999999999994
+          ],
+          "initial_probe_m2_kg": 0.02529346597249362,
+          "convergence_tolerance_log_b": 1e-10,
+          "iterations": 15,
+          "converged": true,
+          "interior": true,
+          "note": "one shared parameter across 9 objects with DIFFERENT initial states; modelled decay spans 3.0457 d across the objects at the fitted value"
+        },
+        "in_sample_rmse_days": 3.13561908332333,
+        "out_of_sample_rmse_days": 3.6355627252082976,
+        "out_of_sample_to_in_sample_ratio": 1.159440170696721,
+        "arithmetic_identity_ratio": 1.125,
+        "arithmetic_identity_relative_deviation": 0.030613485063752006,
+        "arithmetic_identity_broken": true,
+        "baseline_rmse_days": 3.351233265358745,
+        "skill_score": -0.17688483700013236,
+        "fitted_spread_m2_kg": [
+          0.025946761776771566,
+          0.03737899845050846
+        ],
+        "prediction_spread_days": 3.0456967135645745,
+        "verdict": "The N/(N-1) arithmetic identity is BROKEN: leave-one-out RMSE 3.6356 d over in-sample 3.1356 d is a ratio of 1.1594 against the identity value 1.1250, a deviation of 3.06%. The model's prediction is no longer a constant across objects \u2014 it spans 3.0457 d at the fitted parameter \u2014 so the ratio now measures predictive skill rather than restating the estimator's shape. Skill against a constant-mean baseline is -0.1769 (baseline RMSE 3.3512 d)."
+      }
+    }
+  },
+  "disjoint_payload_tolerance_intervals": [
+    {
+      "lower_object": "2022-010B",
+      "lower_interval_m2_kg": [
+        0.03928265084623902,
+        0.05651678063388556
+      ],
+      "upper_object": "2022-010A",
+      "upper_interval_m2_kg": [
+        0.06663099338277934,
+        0.4131103467511009
+      ],
+      "gap_m2_kg": 0.010114212748893778,
+      "tolerance_days": 0.5
+    },
+    {
+      "lower_object": "2022-010B",
+      "lower_interval_m2_kg": [
+        0.03928265084623902,
+        0.05651678063388556
+      ],
+      "upper_object": "2022-010C",
+      "upper_interval_m2_kg": [
+        0.13136316544263085,
+        null
+      ],
+      "gap_m2_kg": 0.0748463848087453,
+      "tolerance_days": 0.5
+    },
+    {
+      "lower_object": "2022-010B",
+      "lower_interval_m2_kg": [
+        0.03928265084623902,
+        0.05651678063388556
+      ],
+      "upper_object": "2022-010L",
+      "upper_interval_m2_kg": [
+        0.05831416846575828,
+        0.09898880915526567
+      ],
+      "gap_m2_kg": 0.001797387831872721,
+      "tolerance_days": 0.5
+    },
+    {
+      "lower_object": "2022-010D",
+      "lower_interval_m2_kg": [
+        0.052126416084726436,
+        0.09237901498091265
+      ],
+      "upper_object": "2022-010C",
+      "upper_interval_m2_kg": [
+        0.13136316544263085,
+        null
+      ],
+      "gap_m2_kg": 0.0389841504617182,
+      "tolerance_days": 0.5
+    },
+    {
+      "lower_object": "2022-010L",
+      "lower_interval_m2_kg": [
+        0.05831416846575828,
+        0.09898880915526567
+      ],
+      "upper_object": "2022-010C",
+      "upper_interval_m2_kg": [
+        0.13136316544263085,
+        null
+      ],
+      "gap_m2_kg": 0.03237435628736518,
+      "tolerance_days": 0.5
+    }
+  ],
+  "element_history": [
+    {
+      "norad_id": 51456,
+      "object_id": "2022-010A",
+      "n_elements": 8,
+      "span_days": 0.7999638800000001,
+      "first_epoch_utc": "2022-02-05T19:00:34.470432Z",
+      "last_epoch_utc": "2022-02-06T14:12:31.349664Z",
+      "initial_semi_major_axis_m": 6610454.086404047,
+      "final_semi_major_axis_m": 6531876.150632474,
+      "da_dt_m_per_day": -82509.45483033206,
+      "da_dt_standard_error_m_per_day": 10755.002675091377,
+      "intercept_m": 6612182.533615464,
+      "r_squared": 0.9074865150487859,
+      "residual_rms_m": 7287.4046623594395,
+      "max_absolute_residual_m": 14301.799360233359,
+      "non_physical_rises": 0,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 8 element sets spanning 0.800 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -120563.734859294
+    },
+    {
+      "norad_id": 51457,
+      "object_id": "2022-010B",
+      "n_elements": 4,
+      "span_days": 0.20656223999999998,
+      "first_epoch_utc": "2022-02-05T19:02:34.022112Z",
+      "last_epoch_utc": "2022-02-06T00:00:00.999648Z",
+      "initial_semi_major_axis_m": 6631278.533491496,
+      "final_semi_major_axis_m": 6654745.764257962,
+      "da_dt_m_per_day": 114583.29212747017,
+      "da_dt_standard_error_m_per_day": 3069.8375818576874,
+      "intercept_m": 6631088.006980706,
+      "r_squared": 0.9985665082538381,
+      "residual_rms_m": 385.0731263590746,
+      "max_absolute_residual_m": 609.7363666957244,
+      "non_physical_rises": 1,
+      "linear_model_adequate": true,
+      "da_dt_is_physical": false,
+      "note": "OLS over 4 element sets spanning 0.207 d. Residual RMS is within the mean-element ambiguity, so a straight line describes this span. THE FITTED SLOPE IS POSITIVE, which a coasting object cannot produce: this span's element sets disagree with each other by more than the decay moved them, or the object manoeuvred. It is not a decay rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -25998.00711351706
+    },
+    {
+      "norad_id": 51458,
+      "object_id": "2022-010C",
+      "n_elements": 3,
+      "span_days": 0.32591144,
+      "first_epoch_utc": "2022-02-05T16:10:42.251232Z",
+      "last_epoch_utc": "2022-02-06T00:00:00.999648Z",
+      "initial_semi_major_axis_m": 6641721.007237029,
+      "final_semi_major_axis_m": 6655624.533735693,
+      "da_dt_m_per_day": 60642.825367464946,
+      "da_dt_standard_error_m_per_day": 130134.27407033679,
+      "intercept_m": 6626547.313626642,
+      "r_squared": 0.17841385368826335,
+      "residual_rms_m": 17479.255414372434,
+      "max_absolute_residual_m": 24486.723178258166,
+      "non_physical_rises": 1,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": false,
+      "note": "OLS over 3 element sets spanning 0.326 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. THE FITTED SLOPE IS POSITIVE, which a coasting object cannot produce: this span's element sets disagree with each other by more than the decay moved them, or the object manoeuvred. It is not a decay rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -69371.72631117297
+    },
+    {
+      "norad_id": 51459,
+      "object_id": "2022-010D",
+      "n_elements": 3,
+      "span_days": 0.49637332,
+      "first_epoch_utc": "2022-02-05T17:36:27.058464Z",
+      "last_epoch_utc": "2022-02-06T05:31:13.713312Z",
+      "initial_semi_major_axis_m": 6627739.17260712,
+      "final_semi_major_axis_m": 6617853.493668626,
+      "da_dt_m_per_day": -16632.957733277985,
+      "da_dt_standard_error_m_per_day": 77631.02747140723,
+      "intercept_m": 6638048.210582612,
+      "r_squared": 0.043891022212017794,
+      "residual_rms_m": 15745.487461016717,
+      "max_absolute_residual_m": 22247.598437993787,
+      "non_physical_rises": 1,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 3 element sets spanning 0.496 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -27299.679619995724
+    },
+    {
+      "norad_id": 51460,
+      "object_id": "2022-010E",
+      "n_elements": 25,
+      "span_days": 7.833333339999999,
+      "first_epoch_utc": "2022-02-08T18:00:00.999648Z",
+      "last_epoch_utc": "2022-02-16T14:00:01.000224Z",
+      "initial_semi_major_axis_m": 6657887.770289844,
+      "final_semi_major_axis_m": 6699255.697015077,
+      "da_dt_m_per_day": 5319.944815558605,
+      "da_dt_standard_error_m_per_day": 61.92847098517212,
+      "intercept_m": 6657469.215525038,
+      "r_squared": 0.9968929886646118,
+      "residual_rms_m": 686.7343474242016,
+      "max_absolute_residual_m": 2777.2281207134947,
+      "non_physical_rises": 1,
+      "linear_model_adequate": true,
+      "da_dt_is_physical": false,
+      "note": "OLS over 25 element sets spanning 7.833 d. Residual RMS is within the mean-element ambiguity, so a straight line describes this span. THE FITTED SLOPE IS POSITIVE, which a coasting object cannot produce: this span's element sets disagree with each other by more than the decay moved them, or the object manoeuvred. It is not a decay rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": false,
+      "rate_window_days": 8.0
+    },
+    {
+      "norad_id": 51466,
+      "object_id": "2022-010L",
+      "n_elements": 3,
+      "span_days": 0.88115498,
+      "first_epoch_utc": "2022-02-07T14:00:01.000224Z",
+      "last_epoch_utc": "2022-02-08T11:08:52.790496Z",
+      "initial_semi_major_axis_m": 6629457.240428571,
+      "final_semi_major_axis_m": 6593694.699276047,
+      "da_dt_m_per_day": -42112.24563405786,
+      "da_dt_standard_error_m_per_day": 2644.140231148562,
+      "intercept_m": 6629457.093905976,
+      "r_squared": 0.9960731582142464,
+      "residual_rms_m": 1098.2643228050497,
+      "max_absolute_residual_m": 1345.1668521007523,
+      "non_physical_rises": 0,
+      "linear_model_adequate": true,
+      "da_dt_is_physical": true,
+      "note": "OLS over 3 element sets spanning 0.881 d. Residual RMS is within the mean-element ambiguity, so a straight line describes this span. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -27012.814599824935
+    },
+    {
+      "norad_id": 51470,
+      "object_id": "2022-010Q",
+      "n_elements": 22,
+      "span_days": 4.57414876,
+      "first_epoch_utc": "2022-02-08T02:00:01.000224Z",
+      "last_epoch_utc": "2022-02-12T15:46:47.453088Z",
+      "initial_semi_major_axis_m": 6535855.0673512025,
+      "final_semi_major_axis_m": 6534918.666316049,
+      "da_dt_m_per_day": -8537.874991116014,
+      "da_dt_standard_error_m_per_day": 2605.716866373505,
+      "intercept_m": 6594557.289290159,
+      "r_squared": 0.3492986186943504,
+      "residual_rms_m": 14914.95662657897,
+      "max_absolute_residual_m": 58702.22193895653,
+      "non_physical_rises": 1,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 22 element sets spanning 4.574 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": true,
+      "rate_window_days": null
+    },
+    {
+      "norad_id": 51471,
+      "object_id": "2022-010R",
+      "n_elements": 18,
+      "span_days": 4.66666667,
+      "first_epoch_utc": "2022-02-08T18:00:00.999648Z",
+      "last_epoch_utc": "2022-02-13T10:00:00.999936Z",
+      "initial_semi_major_axis_m": 6636279.602500398,
+      "final_semi_major_axis_m": 6657613.219050818,
+      "da_dt_m_per_day": 4599.451946035761,
+      "da_dt_standard_error_m_per_day": 56.63192147281557,
+      "intercept_m": 6636130.133571164,
+      "r_squared": 0.9975802069282028,
+      "residual_rms_m": 330.38805584275775,
+      "max_absolute_residual_m": 993.352159358561,
+      "non_physical_rises": 3,
+      "linear_model_adequate": true,
+      "da_dt_is_physical": false,
+      "note": "OLS over 18 element sets spanning 4.667 d. Residual RMS is within the mean-element ambiguity, so a straight line describes this span. THE FITTED SLOPE IS POSITIVE, which a coasting object cannot produce: this span's element sets disagree with each other by more than the decay moved them, or the object manoeuvred. It is not a decay rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "PAYLOAD",
+      "in_calibration_set": false,
+      "rate_window_days": 8.0
+    },
+    {
+      "norad_id": 51473,
+      "object_id": "2022-010T",
+      "n_elements": 18,
+      "span_days": 6.72296287,
+      "first_epoch_utc": "2022-02-08T15:48:41.996160Z",
+      "last_epoch_utc": "2022-02-15T09:09:45.988128Z",
+      "initial_semi_major_axis_m": 6626908.7085165195,
+      "final_semi_major_axis_m": 6535814.532919542,
+      "da_dt_m_per_day": -12843.258889326205,
+      "da_dt_standard_error_m_per_day": 998.6686963312821,
+      "intercept_m": 6638442.066268299,
+      "r_squared": 0.9117919657603188,
+      "residual_rms_m": 8421.65750595573,
+      "max_absolute_residual_m": 16461.447115696035,
+      "non_physical_rises": 0,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 18 element sets spanning 6.723 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "DEBRIS",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -8717.447216619066
+    },
+    {
+      "norad_id": 51474,
+      "object_id": "2022-010U",
+      "n_elements": 21,
+      "span_days": 7.0379282100000005,
+      "first_epoch_utc": "2022-02-08T14:22:12.168480Z",
+      "last_epoch_utc": "2022-02-15T15:16:49.165824Z",
+      "initial_semi_major_axis_m": 6630019.300482755,
+      "final_semi_major_axis_m": 6547415.61265511,
+      "da_dt_m_per_day": -11711.436252578458,
+      "da_dt_standard_error_m_per_day": 713.0749419161556,
+      "intercept_m": 6640930.947706001,
+      "r_squared": 0.9341975083966675,
+      "residual_rms_m": 6755.254992314509,
+      "max_absolute_residual_m": 11098.407932493836,
+      "non_physical_rises": 0,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 21 element sets spanning 7.038 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "DEBRIS",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -9221.474865798671
+    },
+    {
+      "norad_id": 51475,
+      "object_id": "2022-010V",
+      "n_elements": 15,
+      "span_days": 5.91584714,
+      "first_epoch_utc": "2022-02-08T15:44:00.799584Z",
+      "last_epoch_utc": "2022-02-14T13:42:49.992480Z",
+      "initial_semi_major_axis_m": 6622942.997745588,
+      "final_semi_major_axis_m": 6521979.282479286,
+      "da_dt_m_per_day": -14674.034711166776,
+      "da_dt_standard_error_m_per_day": 1457.527998239865,
+      "intercept_m": 6633939.522249072,
+      "r_squared": 0.8863235809515378,
+      "residual_rms_m": 10063.06672374437,
+      "max_absolute_residual_m": 25150.893491469324,
+      "non_physical_rises": 0,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 15 element sets spanning 5.916 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "DEBRIS",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -14450.81028029113
+    },
+    {
+      "norad_id": 51476,
+      "object_id": "2022-010W",
+      "n_elements": 19,
+      "span_days": 6.59538463,
+      "first_epoch_utc": "2022-02-08T15:44:47.884128Z",
+      "last_epoch_utc": "2022-02-15T06:02:09.116160Z",
+      "initial_semi_major_axis_m": 6624731.127095591,
+      "final_semi_major_axis_m": 6522851.874502368,
+      "da_dt_m_per_day": -14472.992588074238,
+      "da_dt_standard_error_m_per_day": 1374.4644580848321,
+      "intercept_m": 6639274.806313584,
+      "r_squared": 0.8670619250209661,
+      "residual_rms_m": 11811.948066879886,
+      "max_absolute_residual_m": 21438.54294747673,
+      "non_physical_rises": 0,
+      "linear_model_adequate": false,
+      "da_dt_is_physical": true,
+      "note": "OLS over 19 element sets spanning 6.595 d. Residual RMS EXCEEDS the mean-element ambiguity, so the decay is visibly non-linear over this span and the rate is a span-average, not an instantaneous rate. Carries no calendar-day quantisation: it is measured from element epochs and mean motions only.",
+      "object_class": "DEBRIS",
+      "in_calibration_set": true,
+      "rate_window_days": null,
+      "modelled_da_dt_m_per_day": -8446.574842380332
+    }
+  ],
+  "element_history_summary": {
+    "objects": 10,
+    "physical_and_adequate": 1,
+    "physical": 8
+  },
+  "rate_comparison": {
+    "n": 7,
+    "labels": [
+      "2022-010A",
+      "2022-010D",
+      "2022-010L",
+      "2022-010T",
+      "2022-010U",
+      "2022-010V",
+      "2022-010W"
+    ],
+    "modelled_over_observed_ratios": [
+      1.4612111437072839,
+      1.6413003662828143,
+      0.6414479729852874,
+      0.6787566373721529,
+      0.7873906041001946,
+      0.9847877945453015,
+      0.5836094222379634
+    ],
+    "mean_ratio": 0.9683577058901426,
+    "min_ratio": 0.5836094222379634,
+    "max_ratio": 1.6413003662828143,
+    "verdict": "Against the 7 objects with a physically admissible observed rate, the modelled semi-major-axis decay rate at each object's own fitted C_d*A/m is 0.97x the observed rate on average, spanning 0.58x to 1.64x. This is NOT an independent validation: the parameter was fitted to the same object's decay date, so the model has already seen when the object came down. What the comparison does test is whether reproducing the END of the trajectory also reproduces its SHAPE, and a ratio away from 1 says the model gets there by a different path."
+  },
+  "positive_rate_split": {
+    "survivors": [
+      "2022-010E",
+      "2022-010R"
+    ],
+    "losses": [
+      "2022-010B",
+      "2022-010C"
+    ]
+  },
+  "insertion_dispersion": {
+    "published_perigee_altitude_m": 210000.0,
+    "published_apogee_altitude_m": 338000.0,
+    "published_inclination_deg": 53.22,
+    "comparisons": [
+      {
+        "norad_id": 51456,
+        "object_id": "2022-010A",
+        "first_epoch_utc": "2022-02-05T19:00:34.470432Z",
+        "perigee_altitude_m": 195684.59403883014,
+        "apogee_altitude_m": 268949.5787692629,
+        "inclination_deg": 53.2164,
+        "semi_major_axis_m": 6610454.086404047,
+        "perigee_minus_published_m": -14315.405961169861,
+        "apogee_minus_published_m": -69050.42123073712,
+        "inclination_minus_published_deg": -0.0035999999999987153,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51457,
+        "object_id": "2022-010B",
+        "first_epoch_utc": "2022-02-05T19:02:34.022112Z",
+        "perigee_altitude_m": 196749.14084268454,
+        "apogee_altitude_m": 309533.9261403084,
+        "inclination_deg": 53.1945,
+        "semi_major_axis_m": 6631278.533491496,
+        "perigee_minus_published_m": -13250.859157315455,
+        "apogee_minus_published_m": -28466.07385969162,
+        "inclination_minus_published_deg": -0.025500000000000966,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51458,
+        "object_id": "2022-010C",
+        "first_epoch_utc": "2022-02-05T16:10:42.251232Z",
+        "perigee_altitude_m": 208094.42073786538,
+        "apogee_altitude_m": 319073.5937361922,
+        "inclination_deg": 53.2138,
+        "semi_major_axis_m": 6641721.007237029,
+        "perigee_minus_published_m": -1905.579262134619,
+        "apogee_minus_published_m": -18926.40626380779,
+        "inclination_minus_published_deg": -0.006199999999999761,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51459,
+        "object_id": "2022-010D",
+        "first_epoch_utc": "2022-02-05T17:36:27.058464Z",
+        "perigee_altitude_m": 197173.44188221078,
+        "apogee_altitude_m": 302030.90333202854,
+        "inclination_deg": 53.223,
+        "semi_major_axis_m": 6627739.17260712,
+        "perigee_minus_published_m": -12826.558117789216,
+        "apogee_minus_published_m": -35969.09666797146,
+        "inclination_minus_published_deg": 0.0030000000000001137,
+        "leading_element_is_inconsistent": true
+      },
+      {
+        "norad_id": 51460,
+        "object_id": "2022-010E",
+        "first_epoch_utc": "2022-02-08T18:00:00.999648Z",
+        "perigee_altitude_m": 244023.21293691453,
+        "apogee_altitude_m": 315478.3276427742,
+        "inclination_deg": 53.2172,
+        "semi_major_axis_m": 6657887.770289844,
+        "perigee_minus_published_m": 34023.212936914526,
+        "apogee_minus_published_m": -22521.67235722579,
+        "inclination_minus_published_deg": -0.00280000000000058,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51466,
+        "object_id": "2022-010L",
+        "first_epoch_utc": "2022-02-07T14:00:01.000224Z",
+        "perigee_altitude_m": 203611.35139782634,
+        "apogee_altitude_m": 299029.129459315,
+        "inclination_deg": 53.2132,
+        "semi_major_axis_m": 6629457.240428571,
+        "perigee_minus_published_m": -6388.648602173664,
+        "apogee_minus_published_m": -38970.87054068502,
+        "inclination_minus_published_deg": -0.006799999999998363,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51470,
+        "object_id": "2022-010Q",
+        "first_epoch_utc": "2022-02-08T02:00:01.000224Z",
+        "perigee_altitude_m": 138206.57921863906,
+        "apogee_altitude_m": 177229.5554837659,
+        "inclination_deg": 53.2464,
+        "semi_major_axis_m": 6535855.0673512025,
+        "perigee_minus_published_m": -71793.42078136094,
+        "apogee_minus_published_m": -160770.4445162341,
+        "inclination_minus_published_deg": 0.02640000000000242,
+        "leading_element_is_inconsistent": true
+      },
+      {
+        "norad_id": 51471,
+        "object_id": "2022-010R",
+        "first_epoch_utc": "2022-02-08T18:00:00.999648Z",
+        "perigee_altitude_m": 225016.9492365569,
+        "apogee_altitude_m": 291268.25576423947,
+        "inclination_deg": 53.2173,
+        "semi_major_axis_m": 6636279.602500398,
+        "perigee_minus_published_m": 15016.949236556888,
+        "apogee_minus_published_m": -46731.74423576053,
+        "inclination_minus_published_deg": -0.00269999999999726,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51473,
+        "object_id": "2022-010T",
+        "first_epoch_utc": "2022-02-08T15:48:41.996160Z",
+        "perigee_altitude_m": 202457.56893443875,
+        "apogee_altitude_m": 295085.8480986003,
+        "inclination_deg": 53.2082,
+        "semi_major_axis_m": 6626908.7085165195,
+        "perigee_minus_published_m": -7542.43106556125,
+        "apogee_minus_published_m": -42914.15190139972,
+        "inclination_minus_published_deg": -0.01180000000000092,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51474,
+        "object_id": "2022-010U",
+        "first_epoch_utc": "2022-02-08T14:22:12.168480Z",
+        "perigee_altitude_m": 201679.1313375691,
+        "apogee_altitude_m": 302085.4696279401,
+        "inclination_deg": 53.2068,
+        "semi_major_axis_m": 6630019.300482755,
+        "perigee_minus_published_m": -8320.868662430905,
+        "apogee_minus_published_m": -35914.530372059904,
+        "inclination_minus_published_deg": -0.013199999999997658,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51475,
+        "object_id": "2022-010V",
+        "first_epoch_utc": "2022-02-08T15:44:00.799584Z",
+        "perigee_altitude_m": 200954.82986321487,
+        "apogee_altitude_m": 288657.165627962,
+        "inclination_deg": 53.2102,
+        "semi_major_axis_m": 6622942.997745588,
+        "perigee_minus_published_m": -9045.170136785135,
+        "apogee_minus_published_m": -49342.83437203802,
+        "inclination_minus_published_deg": -0.009799999999998477,
+        "leading_element_is_inconsistent": false
+      },
+      {
+        "norad_id": 51476,
+        "object_id": "2022-010W",
+        "first_epoch_utc": "2022-02-08T15:44:47.884128Z",
+        "perigee_altitude_m": 200768.8744701324,
+        "apogee_altitude_m": 292419.37972105015,
+        "inclination_deg": 53.2113,
+        "semi_major_axis_m": 6624731.127095591,
+        "perigee_minus_published_m": -9231.125529867597,
+        "apogee_minus_published_m": -45580.62027894985,
+        "inclination_minus_published_deg": -0.008699999999997488,
+        "leading_element_is_inconsistent": false
+      }
+    ],
+    "perigee_spread_m": 105816.63371827547,
+    "apogee_spread_m": 141844.0382524263,
+    "inclination_spread_deg": 0.05190000000000339,
+    "mean_perigee_minus_published_m": -8798.325425259769,
+    "mean_apogee_minus_published_m": -49596.572216380075,
+    "mean_element_ambiguity_m": 5000.0,
+    "already_dispersed": true,
+    "verdict": "The objects HAD already dispersed by the time tracking began. Their first tracked perigees span 105.8 km and their first tracked apogees span 141.8 km across 12 objects, both far beyond the 5 km mean-element ambiguity, so the difference is real and not an artefact of comparing mean elements. On average they sat -8.8 km in perigee and -49.6 km in apogee relative to the published insertion orbit. A single shared insertion state was therefore describing an orbit that none of them was on."
+  }
+}

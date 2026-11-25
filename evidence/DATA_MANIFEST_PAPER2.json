@@ -1,0 +1,94 @@
+{
+  "schema": "leo-drag-identifiability-raw-data-manifest/1",
+  "generated_utc": "2026-08-16T21:10:17.913883+00:00",
+  "source_full_manifest_sha256": "45f8c2909aece82f9bf5916b28b7198eaf2f8d9036a809ef5d3f8bb08eb59798",
+  "raw_root": "data/raw",
+  "asset_count": 4,
+  "notes": "SHA-256 pins for the 4 public upstream raw inputs consumed by Paper II (GFZ extended Kp/ap JSONs, CelesTrak F10.7 CSV, CelesTrak 2022-010 SATCAT JSON). Account-restricted Space-Track GP/SATCAT records are NOT redistributed.",
+  "assets": [
+    {
+      "asset_id": "satcat_2022-010",
+      "source": "celestrak",
+      "source_url": "https://celestrak.org/satcat/records.php?INTDES=2022-010&FORMAT=json",
+      "licence": "CelesTrak, Space-Track-derived",
+      "licence_url": "https://celestrak.org/",
+      "citation": "CelesTrak SATCAT (Kelso), Space-Track-derived",
+      "retrieved_at_utc": "2026-08-05T16:30:14.031276+00:00",
+      "content_type": "application/json",
+      "byte_count": 7045,
+      "recorded_sha256": "b7a0aa89be26830612a364aa19feb7cf17b9495942e624cd764e6bf8b7c023ec",
+      "payload_paths": [
+        "data/raw/celestrak/satcat_2022-010.json"
+      ],
+      "computed_sha256": [
+        "b7a0aa89be26830612a364aa19feb7cf17b9495942e624cd764e6bf8b7c023ec"
+      ],
+      "sidecar_path": "data/raw/celestrak/satcat_2022-010.meta.json",
+      "sidecar_sha256": "bea8b74b1a59bd1558faa86a37472698cbd0b8d9cc0fbcc2c68b86f47f7cbf23",
+      "notes": ""
+    },
+    {
+      "asset_id": "sw_last5years",
+      "source": "celestrak",
+      "source_url": "https://celestrak.org/SpaceData/SW-Last5Years.csv",
+      "licence": "CelesTrak, Space-Track-derived",
+      "licence_url": "https://celestrak.org/",
+      "citation": "CelesTrak space weather data (Kelso), Space-Track-derived",
+      "retrieved_at_utc": "2026-08-03T11:26:51.908148+00:00",
+      "content_type": "text/csv",
+      "byte_count": 254516,
+      "recorded_sha256": "c164f9510b72adecd92f27c1108b972a4b471c12a00a13ba37e913baf3f39157",
+      "payload_paths": [
+        "data/raw/celestrak/sw_last5years.csv"
+      ],
+      "computed_sha256": [
+        "c164f9510b72adecd92f27c1108b972a4b471c12a00a13ba37e913baf3f39157"
+      ],
+      "sidecar_path": "data/raw/celestrak/sw_last5years.meta.json",
+      "sidecar_sha256": "2c31e59f5f809d924cb8dad8bf4480f351db61a2c694bb4aa62e38850714f4c4",
+      "notes": ""
+    },
+    {
+      "asset_id": "kp_2022_extended",
+      "source": "gfz",
+      "source_url": "https://kp.gfz.de/app/json/?start=2022-01-01T00:00:00Z&end=2022-05-31T00:00:00Z&index=Kp",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://kp.gfz-potsdam.de/en/",
+      "citation": "Matzka et al. 2021, doi:10.5880/Kp.0001",
+      "retrieved_at_utc": "2026-08-03T11:40:26.005244+00:00",
+      "content_type": "application/json",
+      "byte_count": 41222,
+      "recorded_sha256": "ad72d2add3882535e50666b7dfadab442311865eef5306120b59bea393bed520",
+      "payload_paths": [
+        "data/raw/gfz/kp_2022_extended.json"
+      ],
+      "computed_sha256": [
+        "ad72d2add3882535e50666b7dfadab442311865eef5306120b59bea393bed520"
+      ],
+      "sidecar_path": "data/raw/gfz/kp_2022_extended.meta.json",
+      "sidecar_sha256": "2099d74f2a46edef6da175a7756ede2a12b8a476ac202b3ebb92dff5f7a45275",
+      "notes": ""
+    },
+    {
+      "asset_id": "kp_2022_extended_ap",
+      "source": "gfz",
+      "source_url": "https://kp.gfz.de/app/json/?start=2022-01-01T00:00:00Z&end=2022-05-31T00:00:00Z&index=ap",
+      "licence": "CC BY 4.0",
+      "licence_url": "https://kp.gfz-potsdam.de/en/",
+      "citation": "Matzka et al. 2021, doi:10.5880/Kp.0001",
+      "retrieved_at_utc": "2026-08-03T11:40:26.126691+00:00",
+      "content_type": "application/json",
+      "byte_count": 40080,
+      "recorded_sha256": "451589508bf2beb21097e152f8f4111c5dcd3aa688f8ba0dc43efb545630c628",
+      "payload_paths": [
+        "data/raw/gfz/kp_2022_extended_ap.json"
+      ],
+      "computed_sha256": [
+        "451589508bf2beb21097e152f8f4111c5dcd3aa688f8ba0dc43efb545630c628"
+      ],
+      "sidecar_path": "data/raw/gfz/kp_2022_extended_ap.meta.json",
+      "sidecar_sha256": "7a4a6bcfc1658eff61e3345f310032c1dbc4a0adacc5f1c609c5eb8b6f277e55",
+      "notes": ""
+    }
+  ]
+}
