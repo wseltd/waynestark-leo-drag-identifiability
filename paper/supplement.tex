@@ -1,0 +1,83 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage[margin=0.9in]{geometry}
+\linespread{1.12}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{microtype}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks,breaklinks]{hyperref}
+\emergencystretch=1.5em
+
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\newcommand{\degree}{\ensuremath{{}^\circ}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\title{Supplementary Material for:\\[0.25em]\large Structural Non-Identifiability and Public Catalogue Calibration Bounds in Post-Deployment Low-Earth-Orbit Drag Reconstruction}
+\author{Onur A. W. Aydogan\\\small Waynestark Enterprises Limited}
+\date{1 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{sloppypar}\noindent This companion document archives the detailed cached-versus-uncached density-grid checks, 20-period drag-free $J_2$ control residuals, 652-case scalar uncertainty ensemble corner cases, and outcome-selected per-object cross-validation sensitivities supporting the main article (\nolinkurl{waynestark-leo-drag-identifiability}, release \texttt{v1.2.0}).\end{sloppypar}
+
+\section{Historical Cached Checks, Scaling Invariance and Hold-Out Notes}
+\label{sec:supp-cached}
+
+\begin{itemize}
+\item \textbf{Memoised density grid vs.\ uncached refits.} The historical shared-state calibration ($0.023745\unit{m^2\,kg^{-1}}$) evaluated NRLMSISE-00 on a first-query $5\degree$-longitude memoised density grid (shifting third-decimal decay time from $8.000\unit{d}$ to $7.995\unit{d}$ on a $15\degree$ grid). Removing the density cache via fresh uncached \texttt{DOP853}/\texttt{brentq} refits ($\mathrm{xtol}=\mathrm{rtol}=10^{-7}$) gives $0.023764\unit{m^2\,kg^{-1}}$ ($+0.080\,\%$) and $0.024602\unit{m^2\,kg^{-1}}$ after clock alignment (versus cached $0.024586\unit{m^2\,kg^{-1}}$, $+3.5\,\%$).
+\item \textbf{Exact scaling checks.} Testing $k \in \{0.5, 1, 2\}$ gives $0.00$ relative decay-time difference, and sweeping $k \in [0.25, 4]$ at the sixth-order-statistic $9.0\unit{d}$ target ($0.021084\unit{m^2\,kg^{-1}}$, below $0.023745$ by $-11.2\,\%$, or $+12.6\,\%$ in reverse) holds $\Pi$ constant to $3\times10^{-16}$.
+\item \textbf{Conditional 1D curvature and rounding noise.} Along the fixed-$k=1$ slice, residual standard deviation $\sqrt{164/9} = 4.269\unit{d}$ on $9$ d.o.f.\ gives conditional standard error $0.004068\unit{m^2\,kg^{-1}}$ ($17.1\,\%$), which omits the singular $(k,-\gamma)^\top$ ridge. Independent uniform $\pm0.5\unit{d}$ rounding across ten objects would have hypothetical sample-mean standard deviation $1/\sqrt{120} \approx 0.091\unit{d}$ (variance $0.0083\unit{d^2}$), whereas coherent $\pm0.5\unit{d}$ shifts bound systematic calendar rounding directly.
+\item \textbf{Shared-state hold-out and overfitting.} Any train/test partition with attainable $\bar{t}_R$ (including the archive's $7/3$ split) exhibits zero skill relative to the training mean, while fitting $N$ separate shared-state parameters overfits with $0$ residual d.o.f.\ ($0.021084$--$0.060240\unit{m^2\,kg^{-1}}$ across the six payloads).
+\end{itemize}
+
+\section{Detailed $J_2$ Control Diagnostics and 652-Case Uncertainty Ensemble}
+\label{sec:supp-j2}
+
+\paragraph{Historical phase-sweep comparison.}
+In the historical cached audit, stepping osculating $\nu \in \{0\degree, 90\degree, 180\degree, 270\degree\}$ spanned $44.30\,\%$ ($0.020487$--$0.032143\unit{m^2\,kg^{-1}}$; $44.21\,\%$ across six-point forward-grid medians $0.026287, 0.035375, 0.022568, 0.034988\unit{m^2\,kg^{-1}}$; and $44.3\,\%$ across $15\degree$-bin decay times $7.995, 10.838, 6.910, 10.727\unit{d}$).
+
+\paragraph{20-period drag-free $J_2$ control checks.}
+Control integrations use \texttt{DOP853} ($\mathrm{rtol}=2\times10^{-11}$, $\mathrm{atol}=10^{-8}$, maximum step $50\unit{s}$).
+Under fixed-Keplerian osculating $\nu$, $U_{J_2}$ jumps from $-30.70\unit{kJ\,kg^{-1}}$ ($\nu=0\degree$) and $-28.97\unit{kJ\,kg^{-1}}$ ($\nu=180\degree$, $+1.72\unit{kJ\,kg^{-1}}$) to $+27.58\unit{kJ\,kg^{-1}}$ at $\nu=90\degree, 270\degree$ ($\phi=\pm53.22\degree$).
+Under energy-only matching ($\Delta a = 0, -12.95, -0.38, -12.95\unit{km}$ in $\nu$; $-13.13\unit{km}$ in $\omega$), $h_z$ shifts by $-0.097\,\%$ ($-0.099\,\%$ in $\omega$) and 20-period mean osculating perigee spans $197.92$--$209.25\unit{km}$ (mean $e$ spanning $0.00876$--$0.01046$; $198.37$--$209.25\unit{km}$ in $\omega$).
+Under same-orbit drag-free $J_2$ transport ($t_{\mathrm{trans}} = 0, 1332.0, 2694.0, 4056.0\unit{s}$), minimum drag-free radius altitude stays within $209.987$--$209.989\unit{km}$ and 20-period mean perigee stays within $209.24$--$209.27\unit{km}$ ($0.038\unit{km}$ residual). Direct forward re-evaluation of the four fitted parameters verifies crossing times $T(\hat{\gamma}) = 7.999989, 8.000020, 7.999979, 8.000003\unit{d}$ (signed residuals $-0.96, +1.70, -1.84, +0.28\unit{s}$, all $<10\unit{s}$) with smooth $\hat{\gamma} \pm 10^{-7}\unit{m^2\,kg^{-1}}$ bracket spans of $4.88, 12.77, 4.21, 4.14\unit{s}$ confirming zero orbital-pass switching.
+
+\paragraph{652-case scalar uncertainty ensemble corners.}
+Sweeping perigee $208$--$212\unit{km}$ ($8.54\,\%$ OAT median spread), apogee $335$--$341\unit{km}$ ($5.11\,\%$), inclination, $\nu$, quiet $ap$, storm-excess density multiplier, eastward wind, and date offset gives maximum absolute storm cost $2.720\unit{d}$ (quiet $10.633\unit{d}$ minus storm $7.913\unit{d}$, $25.58\,\%$) in \texttt{corner\_HLHLLH+offset+0.5d} (perigee $212\unit{km}$, apogee $335\unit{km}$, $i=53.32\degree$, $\nu=0\degree$, quiet $ap=2$, multiplier $3.5$, $0\unit{m\,s^{-1}}$ wind, $+0.5\unit{d}$ offset). Maximum fractional storm cost ($25.60\,\%$, $2.719\unit{d}$ of $10.623\unit{d}$) occurs at $341\unit{km}$ apogee in \texttt{corner\_HHHLLH+offset+0.5d}.
+
+\section{Per-Object Element-to-Element Jumps and Outcome-Selected Cross-Validation}
+\label{sec:supp-perobj}
+
+\begin{sloppypar}\paragraph{Element-to-element jumps.}
+Payload \texttt{2022-010Q} (\texttt{NORAD 51470}) fails across the entire $[0.004, 0.5]\unit{m^2\,kg^{-1}}$ grid from \texttt{element-0} (\nolinkurl{2022-02-08T02:00:01Z}, $138.2\times177.2\unit{km}$), predicting $0.924\unit{d}$ down to $0.019\unit{d}$ against $4.417\unit{d}$ observed. Refitting from \texttt{element-1} ($191.9\times251.4\unit{km}$, $4.106\unit{d}$) returns $0.014955\unit{m^2\,kg^{-1}}$, while \texttt{2022-010D} jumps from $0.066457$ (\texttt{element-0}) to $0.180756\unit{m^2\,kg^{-1}}$ (\texttt{element-1}, $225.2\times330.3\unit{km}$, $1.500\unit{d}$).\end{sloppypar}
+
+\paragraph{Full-population vs.\ outcome-selected cross-validation.}
+Table~\ref{tab:supp-cv} records both the primary full-population leave-one-out results (retaining \texttt{2022-010Q}) and the explicitly labelled outcome-selected sensitivity excluding \texttt{2022-010Q}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Per-object shared-parameter fits and leave-one-out cross-validation statistics across full-population and outcome-selected subsets.}
+\label{tab:supp-cv}
+\begin{tabular}{lrrrrrr}
+\toprule
+subset & shared $\hat{\gamma}$ & $\mathrm{RMSE}_{\mathrm{in}}$ & $\mathrm{RMSE}_{\mathrm{LOO}}$ & ratio & $N/(N-1)$ & $S_{\mathrm{skill}}$ \\
+ & ($\mathrm{m^2\,kg^{-1}}$) & (d) & (d) & & & (vs.\ $\bar{t}_{-i}$) \\
+\midrule
+all 10 objects (primary) & $0.032010$ & $3.2692$ & $3.7051$ & $1.1334$ & $1.1111$ & $-0.3912$ \\
+all 6 payloads (primary) & $0.083507$ & $1.9323$ & $2.0645$ & $1.0684$ & $1.2000$ & $-0.8833$ \\
+4 Falcon~9 debris (primary) & $0.016511$ & $0.6378$ & $0.8209$ & $1.2870$ & $1.3333$ & $+0.5038$ \\
+9 objects excl.\ 2022-010Q & $0.032093$ & $3.1356$ & $3.6356$ & $1.1594$ & $1.1250$ & $-0.1769$ \\
+5 payloads excl.\ 2022-010Q & $0.085858$ & $0.8238$ & $1.1447$ & $1.3896$ & $1.2500$ & $-0.5269$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}
