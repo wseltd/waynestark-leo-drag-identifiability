@@ -60,24 +60,46 @@ def main() -> int:
     assert len(pairs) == 5, f"Expected 5 pairs of disjoint payload intervals, got {len(pairs)}"
     bc = next(p for p in pairs if p["lower_object"] == "2022-010B" and p["upper_object"] == "2022-010C")
     assert float(bc["gap_m2_kg"]) > 0.074
-    # Independently recompute all 10 pairwise overlap relationships among the 5 converged payload intervals
+    # Independently recompute all 10 pairwise overlap relationships among the 5 converged payload intervals.
+    # Distinguish unresolved grid-exceeding upper endpoints (envelope_high_m2_kg is None -> beyond grid_max=0.5)
+    # from +infinity: verify object C is upper-truncated at grid_max and all 4 resolved highs lie strictly below grid_max,
+    # making all 10 pair classifications invariant to any upper endpoint >= grid_max.
+    grid_max = float(poc["grid"]["maximum_m2_kg"])
+    assert abs(grid_max - 0.5) < 1e-9
     fitted_pay = [
         o for o in poc["per_object_fits"]
         if o.get("object_class") == "PAYLOAD" and o.get("fitted_inverse_ballistic_coefficient_m2_kg") is not None
     ]
     assert len(fitted_pay) == 5
-    non_ov, ov = 0, 0
+    unresolved_high_objs = [o for o in fitted_pay if o["envelope_high_m2_kg"] is None]
+    assert [o["object_id"] for o in unresolved_high_objs] == ["2022-010C"]
+    obj_c = unresolved_high_objs[0]
+    assert float(obj_c["observed_decay_days"]) - 0.5 < float(obj_c["curve_decay_range_days"][0]), (
+        "2022-010C lower date-tolerance target must lie below shortest sampled grid decay time"
+    )
+    resolved_highs = [float(o["envelope_high_m2_kg"]) for o in fitted_pay if o["envelope_high_m2_kg"] is not None]
+    assert all(h < grid_max for h in resolved_highs)
+
+    non_ov_pairs: list[tuple[str, str]] = []
+    ov_pairs: list[tuple[str, str]] = []
     for i in range(len(fitted_pay)):
         for j in range(i + 1, len(fitted_pay)):
+            li, lj = str(fitted_pay[i]["object_id"]), str(fitted_pay[j]["object_id"])
             alo = float(fitted_pay[i]["envelope_low_m2_kg"])
-            ahi = float("inf") if fitted_pay[i]["envelope_high_m2_kg"] is None else float(fitted_pay[i]["envelope_high_m2_kg"])
+            ahi = grid_max if fitted_pay[i]["envelope_high_m2_kg"] is None else float(fitted_pay[i]["envelope_high_m2_kg"])
             blo = float(fitted_pay[j]["envelope_low_m2_kg"])
-            bhi = float("inf") if fitted_pay[j]["envelope_high_m2_kg"] is None else float(fitted_pay[j]["envelope_high_m2_kg"])
+            bhi = grid_max if fitted_pay[j]["envelope_high_m2_kg"] is None else float(fitted_pay[j]["envelope_high_m2_kg"])
             if ahi < blo or bhi < alo:
-                non_ov += 1
+                non_ov_pairs.append((li, lj))
             else:
-                ov += 1
-    assert non_ov == 5 and ov == 5, f"Expected 5 non-overlapping and 5 overlapping pairs, got {non_ov}/{ov}"
+                ov_pairs.append((li, lj))
+    assert len(non_ov_pairs) == 5 and len(ov_pairs) == 5, (
+        f"Expected 5 non-overlapping and 5 overlapping pairs within [0.004, {grid_max}], "
+        f"got {len(non_ov_pairs)}/{len(ov_pairs)}"
+    )
+    # Guard prose against misreporting unresolved upper endpoint as infinity
+    main_tex_str = (REPO / "paper/main.tex").read_text(encoding="utf-8")
+    assert "[0.1314, \\infty)" not in main_tex_str and "[0.1314,\\infty)" not in main_tex_str
 
     # 4. Paper II J2 phase diagnostics + 652-case ensemble statistics
     diag = json.loads((REPO / "evidence/referee_revision_diagnostics.json").read_text(encoding="utf-8"))

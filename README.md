@@ -4,7 +4,7 @@ Standalone open-source reproducibility repository for **Paper II**:
 
 > **Structural Non-Identifiability and Public Catalogue Calibration Bounds in Post-Deployment Low-Earth-Orbit Drag Reconstruction**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.3.0` (prior tag `v1.0.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
+> Release: `v1.3.1` (prior tag `v1.0.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
 
 ## Scope
 This repository isolates the inverse-problem, cross-validation, and orbital-mechanics methodology of Paper II (what public post-deployment catalogue decay dates can and cannot constrain, illustrated on the February 2022 COSPAR `2022-010` case study):
