@@ -60,6 +60,24 @@ def main() -> int:
     assert len(pairs) == 5, f"Expected 5 pairs of disjoint payload intervals, got {len(pairs)}"
     bc = next(p for p in pairs if p["lower_object"] == "2022-010B" and p["upper_object"] == "2022-010C")
     assert float(bc["gap_m2_kg"]) > 0.074
+    # Independently recompute all 10 pairwise overlap relationships among the 5 converged payload intervals
+    fitted_pay = [
+        o for o in poc["per_object_fits"]
+        if o.get("object_class") == "PAYLOAD" and o.get("fitted_inverse_ballistic_coefficient_m2_kg") is not None
+    ]
+    assert len(fitted_pay) == 5
+    non_ov, ov = 0, 0
+    for i in range(len(fitted_pay)):
+        for j in range(i + 1, len(fitted_pay)):
+            alo = float(fitted_pay[i]["envelope_low_m2_kg"])
+            ahi = float("inf") if fitted_pay[i]["envelope_high_m2_kg"] is None else float(fitted_pay[i]["envelope_high_m2_kg"])
+            blo = float(fitted_pay[j]["envelope_low_m2_kg"])
+            bhi = float("inf") if fitted_pay[j]["envelope_high_m2_kg"] is None else float(fitted_pay[j]["envelope_high_m2_kg"])
+            if ahi < blo or bhi < alo:
+                non_ov += 1
+            else:
+                ov += 1
+    assert non_ov == 5 and ov == 5, f"Expected 5 non-overlapping and 5 overlapping pairs, got {non_ov}/{ov}"
 
     # 4. Paper II J2 phase diagnostics + 652-case ensemble statistics
     diag = json.loads((REPO / "evidence/referee_revision_diagnostics.json").read_text(encoding="utf-8"))
