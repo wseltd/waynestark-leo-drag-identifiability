@@ -7,13 +7,27 @@ Standalone open-source reproducibility repository for **Paper II**:
 > Release: `v1.3.2` (prior tag `v1.0.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
 
 ## Scope
-This repository isolates the inverse-problem, cross-validation, and orbital-mechanics methodology of Paper II (what public post-deployment catalogue decay dates can and cannot constrain, illustrated on the February 2022 COSPAR `2022-010` case study):
+This repository archives **Paper II**, a **methodological case study on the limits and pitfalls of reconstructing drag from public catalogue data**, illustrated on the February 2022 Starlink Group 4-7 deployment (COSPAR `2022-010`):
 - Compiled compact two-column manuscript PDF and LaTeX source ([`paper/Paper2_Structural_Non_Identifiability_and_Catalogue_Bounds.pdf`](paper/Paper2_Structural_Non_Identifiability_and_Catalogue_Bounds.pdf), `paper/main.tex`).
 - Companion Supplementary Material PDF and LaTeX source ([`paper/Paper2_Supplementary_Material.pdf`](paper/Paper2_Supplementary_Material.pdf), `paper/supplement.tex`), archiving cached-versus-uncached density-grid checks, 20-period drag-free $J_2$ control residuals, 652-case ensemble corner cases, and outcome-selected cross-validation sensitivities.
 - Shared Apache-2.0 propagation, calibration, and identifiability library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `882e68f0eb8d`).
 - Deterministic diagnostic & calibration scripts (`scripts/`).
 - Frozen derived scientific evidence (`evidence/`), preserving archived numerical records and SHA-256 hashes untouched, together with the hash-bound bibliography verification receipt (`evidence/BIBLIOGRAPHY_VERIFICATION.json`, covering all 13/13 references: 11 Crossref/arXiv records and 2 substantiated official data portals).
 - Independent offline + live verification suite (`verify_all_claims.py`, `tests/test_standalone_paper2.py`) and clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
+
+## Applying This Diagnostic Workflow to Another Deployment
+
+This repository delivers a reproducible diagnostic procedure and reusable propagation/inversion library modules rather than a turnkey CLI or HTTP API accepting arbitrary deployments out of the box. Researchers auditing another post-deployment decay event can follow the four-step procedure demonstrated here:
+
+1. **Establish object classes and catalogue completeness:** Retrieve the full international-designator census, separate payloads (`PAY`) from rocket-body or upper-stage debris (`DEB`/`R/B`) using authenticated catalogue typing before pooling, count untracked objects and post-event survivors, and quantify calendar-date rounding ($\pm 0.5\,\mathrm{d}$) alongside launch-to-deployment clock alignment.
+2. **Specify each object's initial state and invariant conventions:** Initialise each object from its own earliest tracked state rather than one shared nominal insertion state, check early-element semi-major-axis consistency (`element-0` versus `element-1`), and verify conserved drag-free $J_2$ mechanical energy ($E$), polar angular momentum ($h_z$), and mean perigee ($\bar{h}_p$) whenever varying orbital phase or argument of perigee.
+3. **Identify which parameter combinations observations can constrain:** Report the structurally identifiable dimensional product $\Pi = k\,C_D A/m$ ($\mathrm{m^2\,kg^{-1}}$) rather than an unqualified $C_D$ or density multiplier $k$, verify reciprocal scaling invariance $(ck, \gamma/c)$ directly in the propagator, and test whether per-object tolerance bands admit any common scalar parameter.
+4. **Compare predictive performance against a simple baseline:** Evaluate out-of-sample leave-one-out skill relative to the training-mean predictor ($S_{\mathrm{skill}} = 1 - \mathrm{SSE}_{\mathrm{LOO}} / \mathrm{SSE}_{\mathrm{baseline}}$), treating $\mathrm{RMSE}_{\mathrm{LOO}}/\mathrm{RMSE}_{\mathrm{in}} = N/(N-1)$ as a constant-predictor leverage identity rather than model validation.
+
+### Required Inputs and Script Scope
+- **Required inputs for a new deployment:** Full SATCAT census with `OBJECT_TYPE` and decay dates; per-object initial GP/TLE histories (or state vectors) with explicit UTC epochs; and time-aligned geomagnetic/solar driver histories (such as GFZ $K_p/ap$ and CelesTrak $F_{10.7}/F_{10.7a}$).
+- **Reusable library building blocks (`src/thermosphere_consequence/`):** Cowell $J_2$ + co-rotating atmosphere propagation (`propagation.propagator`), NRLMSISE-00 driver interface (`providers.nrlmsise00`), decay-curve inversion (`scenarios.ballistic_inversion`), per-object calibration and leave-one-out skill utilities (`scenarios.per_object_calibration`), and shared-state audit routines (`validation.calibration_audit`).
+- **Deployment-specific scripts (`scripts/`):** `scripts/fetch_catalogue.py`, `scripts/fetch_drivers.py`, `scripts/run_calibration_audit.py`, `scripts/run_per_object_calibration.py`, `scripts/run_uncertainty_analysis.py`, and `scripts/run_referee_revision_diagnostics.py` are configured specifically for the February 2022 COSPAR `2022-010` deployment (`config/events/starlink_group_4_7_2022.yaml`, `src/thermosphere_consequence/events/starlink_g4_7.py`) and serve as worked templates to adapt for other events.
 
 ## Quick Start (Offline Clean Install & Verification)
 ```bash

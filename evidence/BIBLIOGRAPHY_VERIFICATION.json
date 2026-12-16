@@ -1,6 +1,6 @@
 {
   "schema": "ai-science-bibliography-receipt/1",
-  "generated_utc": "2026-12-16T23:02:35Z",
+  "generated_utc": "2026-12-16T23:07:16Z",
   "target_tex": "paper/main.tex",
   "status": "PASS",
   "epistemic_scope": {
@@ -14,7 +14,7 @@
   },
   "input_fingerprints": {
     "files": {
-      "main.tex": "20404e86d4341afbde23820e4843fd6c58f22e463d0207baf6926ecf3bb91f7d"
+      "main.tex": "717ee14aa25bfc696ecd5a2e6c118c4e57ee9889d76d52f20bdaa7a51daf9a3f"
     },
     "bibliography_block_sha256": "c4268cbc5f0a41aed4d0cc81c23bc205e9fd56f2e698806fd8a43ad536172480"
   },
