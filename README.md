@@ -4,7 +4,7 @@ Standalone open-source reproducibility repository for **Paper II**:
 
 > **Structural Non-Identifiability and Public Catalogue Calibration Bounds in Post-Deployment Low-Earth-Orbit Drag Reconstruction**  
 > Onur A. W. Aydogan — Waynestark Enterprises Limited  
-> Release: `v1.3.1` (prior tag `v1.0.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
+> Release: `v1.3.2` (prior tag `v1.0.0` preserved; see `CHANGELOG.md` and `CITATION.cff`)
 
 ## Scope
 This repository isolates the inverse-problem, cross-validation, and orbital-mechanics methodology of Paper II (what public post-deployment catalogue decay dates can and cannot constrain, illustrated on the February 2022 COSPAR `2022-010` case study):
@@ -12,7 +12,7 @@ This repository isolates the inverse-problem, cross-validation, and orbital-mech
 - Companion Supplementary Material PDF and LaTeX source ([`paper/Paper2_Supplementary_Material.pdf`](paper/Paper2_Supplementary_Material.pdf), `paper/supplement.tex`), archiving cached-versus-uncached density-grid checks, 20-period drag-free $J_2$ control residuals, 652-case ensemble corner cases, and outcome-selected cross-validation sensitivities.
 - Shared Apache-2.0 propagation, calibration, and identifiability library (`src/thermosphere_consequence/`, byte-identical kernel provenance pinned in `KERNEL_PROVENANCE.json` against baseline `08c8b86` and commit `882e68f0eb8d`).
 - Deterministic diagnostic & calibration scripts (`scripts/`).
-- Frozen derived scientific evidence (`evidence/`), preserving archived numerical records and SHA-256 hashes untouched.
+- Frozen derived scientific evidence (`evidence/`), preserving archived numerical records and SHA-256 hashes untouched, together with the hash-bound bibliography verification receipt (`evidence/BIBLIOGRAPHY_VERIFICATION.json`, covering all 13/13 references: 11 Crossref/arXiv records and 2 substantiated official data portals).
 - Independent offline + live verification suite (`verify_all_claims.py`, `tests/test_standalone_paper2.py`) and clean-install receipt (`CLEAN_INSTALL_RECEIPT.json`).
 
 ## Quick Start (Offline Clean Install & Verification)

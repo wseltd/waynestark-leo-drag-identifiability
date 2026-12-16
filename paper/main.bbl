@@ -33,6 +33,16 @@ J.~T. Emmert, D.~P. Drob, J.~M. Picone, D.~E. Siskind, M.~Jones~Jr., M.~G.
   e2020EA001321, 2021.
 \newblock \doi{10.1029/2020EA001321}.
 
+\bibitem[Emmert et~al.(2022)]{emmert2022}
+J.~T. Emmert, M.~Jones~Jr., D.~E. Siskind, D.~P. Drob, J.~M. Picone, M.~H.
+  Stevens, S.~M. Bailey, S.~Bender, P.~F. Bernath, B.~Funke, M.~E. Hervig, and
+  K.~P{\'e}rot.
+\newblock {NRLMSIS} 2.1: An empirical model of nitric oxide incorporated into
+  {MSIS}.
+\newblock \emph{Journal of Geophysical Research: Space Physics}, 127\penalty0
+  (10):\penalty0 e2022JA030896, 2022.
+\newblock \doi{10.1029/2022JA030896}.
+
 \bibitem[Fang et~al.(2022)Fang, Kubaryk, Goldstein, Li, Fuller-Rowell,
   Millward, Singer, Steenburgh, Westerman, and Babcock]{fang2022}
 Tzu-Wei Fang, Adam Kubaryk, David Goldstein, Zhuxiao Li, Tim Fuller-Rowell,
@@ -45,11 +55,11 @@ Tzu-Wei Fang, Adam Kubaryk, David Goldstein, Zhuxiao Li, Tim Fuller-Rowell,
 
 \bibitem[{GFZ German Research Centre for Geosciences}(2026)]{gfzkp}
 {GFZ German Research Centre for Geosciences}.
-\newblock {$K_p$} and $ap$ geomagnetic indices (CC~BY~4.0; Matzka et~al., 2021, doi:10.5880/Kp.0001), 2026.
+\newblock {$K_p$} and $ap$ geomagnetic indices (CC~BY~4.0), 2026.
 \newblock URL \url{https://kp.gfz.de/}.
 
 \bibitem[Guarnieri et~al.(2023)]{guarnieri2023v1}
-Fernando Guarnieri, Bruce~T. Tsurutani, Rajkumar Hajra, Ezequiel Echer, and Gurbax~S. Lakhina.
+Fernando~L. Guarnieri, Bruce~T. Tsurutani, Rajkumar Hajra, Ezequiel Echer, and Gurbax~S. Lakhina.
 \newblock NORAD Tracking of the February 2022 Starlink Satellites (and the Possible Immediate Loss of 32 Satellites).
 \newblock Preprint, arXiv:2307.02923v1, 2023.
 \newblock URL \url{https://arxiv.org/abs/2307.02923v1}.
@@ -70,6 +80,14 @@ Jianhui He, Elvira Astafyeva, Xinan Yue, Nicholas~M. Pedatella, Dong Lin,
   density enhancement during the 3--4 {February} 2022 geomagnetic storm.
 \newblock \emph{Space Weather}, 21\penalty0 (9):\penalty0 e2023SW003521, 2023.
 \newblock \doi{10.1029/2023SW003521}.
+
+\bibitem[Matzka et~al.(2021)Matzka, Stolle, Yamazaki, Bronkalla, and
+  Morschhauser]{matzka2021}
+J.~Matzka, C.~Stolle, Y.~Yamazaki, O.~Bronkalla, and A.~Morschhauser.
+\newblock The geomagnetic {$K_p$} index and derived indices of geomagnetic
+  activity.
+\newblock \emph{Space Weather}, 19\penalty0 (5):\penalty0 e2020SW002641, 2021.
+\newblock \doi{10.1029/2020SW002641}.
 
 \bibitem[Picone et~al.(2002)Picone, Hedin, Drob, and Aikin]{picone2002}
 J.~M. Picone, A.~E. Hedin, D.~P. Drob, and A.~C. Aikin.

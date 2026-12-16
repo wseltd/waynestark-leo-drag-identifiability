@@ -1,0 +1,1211 @@
+{
+  "schema": "ai-science-bibliography-receipt/1",
+  "generated_utc": "2026-12-16T23:02:35Z",
+  "target_tex": "paper/main.tex",
+  "status": "PASS",
+  "epistemic_scope": {
+    "what_this_establishes": "Publication existence (or recorded authority substantiation) and bibliographic identity consistency (authors, title, year, identifiers, and publication status as of status_checked_utc).",
+    "what_this_does_not_establish": "Does NOT establish that any cited publication supports the scientific claim in the citing sentence; semantic support remains governed separately by passage-level verification (AC-04 / citation_support.py).",
+    "remaining_coverage_limits": [
+      "Does not verify semantic claim entailment, full-text passages, or page/equation locators.",
+      "Publication status reflects provider records at status_checked_utc, not subsequent notices.",
+      "Non-DOI/non-arXiv resources rely on their recorded publisher, institutional, catalogue, or software-release authority."
+    ]
+  },
+  "input_fingerprints": {
+    "files": {
+      "main.tex": "20404e86d4341afbde23820e4843fd6c58f22e463d0207baf6926ecf3bb91f7d"
+    },
+    "bibliography_block_sha256": "c4268cbc5f0a41aed4d0cc81c23bc205e9fd56f2e698806fd8a43ad536172480"
+  },
+  "summary": {
+    "total_entries": 13,
+    "verified_entries": 13,
+    "verified_doi_arxiv_entries": 11,
+    "verified_non_doi_entries": 2,
+    "unverified_entries": 0,
+    "unresolved_entries": 0,
+    "failed_entries": 0,
+    "error_count": 0,
+    "warning_count": 0,
+    "cited_keys_checked": 13
+  },
+  "retraction_dispositions": {},
+  "canonical_records": {
+    "doi:10.1080/00401706.1974.10489157": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1080/00401706.1974.10489157",
+      "returned_id": "10.1080/00401706.1974.10489157",
+      "doi": "10.1080/00401706.1974.10489157",
+      "title": "The Relationship Between Variable Selection and Data Agumentation and a Method for Prediction",
+      "authors": [
+        "David M. Allen"
+      ],
+      "years": [
+        1974,
+        2012
+      ],
+      "year": 1974,
+      "crossref_record": {
+        "doi": "10.1080/00401706.1974.10489157",
+        "title": "The Relationship Between Variable Selection and Data Agumentation and a Method for Prediction",
+        "authors": [
+          "David M. Allen"
+        ],
+        "year": 1974,
+        "container": "Technometrics",
+        "publisher": "Informa UK Limited",
+        "url": "https://doi.org/10.1080/00401706.1974.10489157",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 1184,
+        "reference_count": 9
+      },
+      "source_url": "https://api.crossref.org/works/10.1080%2F00401706.1974.10489157",
+      "retrieved_utc": "2026-12-16T23:02:25Z",
+      "status_checked_utc": "2026-12-16T23:02:25Z",
+      "response_sha256": "cbc5bd9fa13d8801d30bd5052b3ad12cb1de0bbcfdea6cb4c1047488cb167aff"
+    },
+    "doi:10.1016/0025-5564(70)90132-x": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/0025-5564(70)90132-x",
+      "returned_id": "10.1016/0025-5564(70)90132-x",
+      "doi": "10.1016/0025-5564(70)90132-x",
+      "title": "On structural identifiability",
+      "authors": [
+        "R. Bellman",
+        "K.J. \u00c5str\u00f6m"
+      ],
+      "years": [
+        1970,
+        2002
+      ],
+      "year": 1970,
+      "crossref_record": {
+        "doi": "10.1016/0025-5564(70)90132-x",
+        "title": "On structural identifiability",
+        "authors": [
+          "R. Bellman",
+          "K.J. \u00c5str\u00f6m"
+        ],
+        "year": 1970,
+        "container": "Mathematical Biosciences",
+        "publisher": "Elsevier BV",
+        "url": "https://doi.org/10.1016/0025-5564%2870%2990132-x",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 788,
+        "reference_count": 7,
+        "licenses": [
+          {
+            "url": "https://www.elsevier.com/tdm/userlicense/1.0/",
+            "content_version": "tdm",
+            "delay_in_days": 0
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1016%2F0025-5564%2870%2990132-x",
+      "retrieved_utc": "2026-12-16T23:02:25Z",
+      "status_checked_utc": "2026-12-16T23:02:25Z",
+      "response_sha256": "d21223cf980f4257d2993ffc9d449af5b6c0f6b3f4cf686041ccbd5aee5c0532"
+    },
+    "key:celestrak": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "official_data_portal",
+      "provider": "celestrak_portal",
+      "authority": "CelesTrak (Dr. T. S. Kelso)",
+      "queried_id": "https://celestrak.org/satcat/records.php?INTDES=2022-010&FORMAT=json",
+      "returned_id": "celestrak.org (SATCAT 2022-010 & SW-Last5Years.csv)",
+      "source_url": "https://celestrak.org/",
+      "retrieved_utc": "2026-12-16T22:57:20Z",
+      "status_checked_utc": "2026-12-16T22:57:20Z",
+      "title": "Satellite catalogue (SATCAT) and daily space-weather data file",
+      "authors": [
+        "CelesTrak"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "notes": "Verified live HTTP 200 on https://celestrak.org/satcat/records.php?INTDES=2022-010&FORMAT=json and https://celestrak.org/SpaceData/SW-Last5Years.csv; retrieved snapshot SHA-256 digests pinned in evidence/DATA_MANIFEST_PAPER2.json."
+    },
+    "doi:10.1029/2020ea001321": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020ea001321",
+      "returned_id": "10.1029/2020ea001321",
+      "doi": "10.1029/2020ea001321",
+      "title": "NRLMSIS 2.0: A Whole\u2010Atmosphere Empirical Model of Temperature and Neutral Species Densities",
+      "authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones",
+        "M. G. Mlynczak",
+        "P. F. Bernath",
+        "X. Chu",
+        "E. Doornbos",
+        "B. Funke",
+        "L. P. Goncharenko",
+        "M. E. Hervig",
+        "M. J. Schwartz",
+        "P. E. Sheese",
+        "F. Vargas",
+        "B. P. Williams",
+        "T. Yuan"
+      ],
+      "years": [
+        2021,
+        2020
+      ],
+      "year": 2021,
+      "crossref_record": {
+        "doi": "10.1029/2020ea001321",
+        "title": "NRLMSIS 2.0: A Whole\u2010Atmosphere Empirical Model of Temperature and Neutral Species Densities",
+        "authors": [
+          "J. T. Emmert",
+          "D. P. Drob",
+          "J. M. Picone",
+          "D. E. Siskind",
+          "M. Jones",
+          "M. G. Mlynczak",
+          "P. F. Bernath",
+          "X. Chu",
+          "E. Doornbos",
+          "B. Funke",
+          "L. P. Goncharenko",
+          "M. E. Hervig",
+          "M. J. Schwartz",
+          "P. E. Sheese",
+          "F. Vargas",
+          "B. P. Williams",
+          "T. Yuan"
+        ],
+        "year": 2021,
+        "container": "Earth and Space Science",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2020ea001321",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 451,
+        "reference_count": 98,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "am",
+            "delay_in_days": 16
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 16
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020ea001321",
+      "retrieved_utc": "2026-12-16T23:02:26Z",
+      "status_checked_utc": "2026-12-16T23:02:26Z",
+      "response_sha256": "64533345ca6016cae80c846e053624e1d4c6f2b53922d900362c3a0ffde21d48"
+    },
+    "doi:10.1029/2022ja030896": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022ja030896",
+      "returned_id": "10.1029/2022ja030896",
+      "doi": "10.1029/2022ja030896",
+      "title": "NRLMSIS 2.1: An Empirical Model of Nitric Oxide Incorporated Into MSIS",
+      "authors": [
+        "J. T. Emmert",
+        "M. Jones",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. P\u00e9rot"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "crossref_record": {
+        "doi": "10.1029/2022ja030896",
+        "title": "NRLMSIS 2.1: An Empirical Model of Nitric Oxide Incorporated Into MSIS",
+        "authors": [
+          "J. T. Emmert",
+          "M. Jones",
+          "D. E. Siskind",
+          "D. P. Drob",
+          "J. M. Picone",
+          "M. H. Stevens",
+          "S. M. Bailey",
+          "S. Bender",
+          "P. F. Bernath",
+          "B. Funke",
+          "M. E. Hervig",
+          "K. P\u00e9rot"
+        ],
+        "year": 2022,
+        "container": "Journal of Geophysical Research: Space Physics",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2022ja030896",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 122,
+        "reference_count": 65,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+            "content_version": "am",
+            "delay_in_days": 5
+          },
+          {
+            "url": "http://creativecommons.org/licenses/by-nc/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 5
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022ja030896",
+      "retrieved_utc": "2026-12-16T23:02:27Z",
+      "status_checked_utc": "2026-12-16T23:02:27Z",
+      "response_sha256": "fc71ac95727327208f818fe865d62784e8abe3ea9bfc101e41f39b1a211ecb17"
+    },
+    "doi:10.1029/2022sw003193": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022sw003193",
+      "returned_id": "10.1029/2022sw003193",
+      "doi": "10.1029/2022sw003193",
+      "title": "Space Weather Environment During the SpaceX Starlink Satellite Loss in February 2022",
+      "authors": [
+        "Tzu\u2010Wei Fang",
+        "Adam Kubaryk",
+        "David Goldstein",
+        "Zhuxiao Li",
+        "Tim Fuller\u2010Rowell",
+        "George Millward",
+        "Howard J. Singer",
+        "Robert Steenburgh",
+        "Solomon Westerman",
+        "Erik Babcock"
+      ],
+      "years": [
+        2022
+      ],
+      "year": 2022,
+      "crossref_record": {
+        "doi": "10.1029/2022sw003193",
+        "title": "Space Weather Environment During the SpaceX Starlink Satellite Loss in February 2022",
+        "authors": [
+          "Tzu\u2010Wei Fang",
+          "Adam Kubaryk",
+          "David Goldstein",
+          "Zhuxiao Li",
+          "Tim Fuller\u2010Rowell",
+          "George Millward",
+          "Howard J. Singer",
+          "Robert Steenburgh",
+          "Solomon Westerman",
+          "Erik Babcock"
+        ],
+        "year": 2022,
+        "container": "Space Weather",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2022sw003193",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 121,
+        "reference_count": 19,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 14
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022sw003193",
+      "retrieved_utc": "2026-12-16T23:02:28Z",
+      "status_checked_utc": "2026-12-16T23:02:28Z",
+      "response_sha256": "92bfb457091ac405a95dc0d2c4f05a445469833e28d15709fb49d31772faf98f"
+    },
+    "key:gfzkp": {
+      "resolution": "FOUND",
+      "evidence_kind": "substantiated_non_doi",
+      "evidence_type": "official_data_portal",
+      "provider": "gfz_potsdam_portal",
+      "authority": "GFZ German Research Centre for Geosciences (CC BY 4.0; dataset DOI 10.5880/Kp.0001)",
+      "queried_id": "https://kp.gfz.de/",
+      "returned_id": "kp.gfz.de",
+      "source_url": "https://kp.gfz.de/",
+      "retrieved_utc": "2026-12-16T22:57:20Z",
+      "status_checked_utc": "2026-12-16T22:57:20Z",
+      "title": "Kp and ap geomagnetic indices (CC BY 4.0)",
+      "authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "years": [
+        2026
+      ],
+      "year": 2026,
+      "notes": "Verified live HTTP 200 on https://kp.gfz.de/; retrieved Kp/ap JSON snapshot SHA-256 digests pinned in evidence/DATA_MANIFEST_PAPER2.json; descriptive peer-reviewed reference cited separately via matzka2021 (doi:10.1029/2020SW002641)."
+    },
+    "arxiv:2307.02923v1": {
+      "resolution": "FOUND",
+      "provider": "arxiv",
+      "queried_id": "2307.02923v1",
+      "returned_id": "2307.02923v1",
+      "arxiv_id": "2307.02923v1",
+      "doi": null,
+      "title": "NORAD Tracking of the February 2022 Starlink Satellites (and the Possible Immediate Loss of 32 Satellites)",
+      "authors": [
+        "Fernando L. Guarnieri",
+        "Bruce T. Tsurutani",
+        "Rajkumar Hajra",
+        "Ezequiel Echer",
+        "Gurbax S. Lakhina"
+      ],
+      "years": [
+        2023
+      ],
+      "year": 2023,
+      "source_url": "https://export.arxiv.org/api/query?id_list=2307.02923v1",
+      "retrieved_utc": "2026-12-16T23:02:29Z",
+      "status_checked_utc": "2026-12-16T23:02:29Z",
+      "response_sha256": "dad359836448cf864a321a685dd60ba608fd6cb2ba29a2f285a3c2f13cf8d242"
+    },
+    "doi:10.5194/npg-32-75-2025": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.5194/npg-32-75-2025",
+      "returned_id": "10.5194/npg-32-75-2025",
+      "doi": "10.5194/npg-32-75-2025",
+      "title": "NORAD tracking of the 2022 February Starlink satellites and the immediate loss of 32 satellites",
+      "authors": [
+        "Fernando L. Guarnieri",
+        "Bruce T. Tsurutani",
+        "Rajkumar Hajra",
+        "Ezequiel Echer",
+        "Gurbax S. Lakhina"
+      ],
+      "years": [
+        2025
+      ],
+      "year": 2025,
+      "crossref_record": {
+        "doi": "10.5194/npg-32-75-2025",
+        "title": "NORAD tracking of the 2022 February Starlink satellites and the immediate loss of 32 satellites",
+        "authors": [
+          "Fernando L. Guarnieri",
+          "Bruce T. Tsurutani",
+          "Rajkumar Hajra",
+          "Ezequiel Echer",
+          "Gurbax S. Lakhina"
+        ],
+        "year": 2025,
+        "container": "Nonlinear Processes in Geophysics",
+        "publisher": "Copernicus GmbH",
+        "url": "https://doi.org/10.5194/npg-32-75-2025",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 3,
+        "reference_count": 54,
+        "licenses": [
+          {
+            "url": "https://creativecommons.org/licenses/by/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 0
+          }
+        ],
+        "relations": {
+          "has-preprint": [
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9",
+              "asserted-by": "subject"
+            }
+          ],
+          "has-review": [
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-RC1",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC1",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-RC2",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC2",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-EC1",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC5",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-EC2",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC6",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-CC1",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC3",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-CC2",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC4",
+              "asserted-by": "subject"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-RC2",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-RC1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC3",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC4",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-EC2",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC2",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-EC1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC5",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-CC1",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-AC6",
+              "asserted-by": "object"
+            },
+            {
+              "id-type": "doi",
+              "id": "10.5194/npg-2024-9-CC2",
+              "asserted-by": "object"
+            }
+          ],
+          "is-part-of": [
+            {
+              "id-type": "doi",
+              "id": "10.48322/45bb-8792",
+              "asserted-by": "subject"
+            }
+          ]
+        }
+      },
+      "source_url": "https://api.crossref.org/works/10.5194%2Fnpg-32-75-2025",
+      "retrieved_utc": "2026-12-16T23:02:30Z",
+      "status_checked_utc": "2026-12-16T23:02:30Z",
+      "response_sha256": "271b7d177c8ffeb67ebd26a729c43a9ea9deac2353ed7a11b0c26895d0e479fb"
+    },
+    "doi:10.1029/2023sw003521": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2023sw003521",
+      "returned_id": "10.1029/2023sw003521",
+      "doi": "10.1029/2023sw003521",
+      "title": "Comparison of Empirical and Theoretical Models of the Thermospheric Density Enhancement During the 3\u20134 February 2022 Geomagnetic Storm",
+      "authors": [
+        "Jianhui He",
+        "Elvira Astafyeva",
+        "Xinan Yue",
+        "Nicholas M. Pedatella",
+        "Dong Lin",
+        "Timothy J. Fuller\u2010Rowell",
+        "Mariangel Fedrizzi",
+        "Mihail Codrescu",
+        "Eelco Doornbos",
+        "Christian Siemes",
+        "Sean Bruinsma",
+        "Frederic Pitout",
+        "Adam Kubaryk"
+      ],
+      "years": [
+        2023
+      ],
+      "year": 2023,
+      "crossref_record": {
+        "doi": "10.1029/2023sw003521",
+        "title": "Comparison of Empirical and Theoretical Models of the Thermospheric Density Enhancement During the 3\u20134 February 2022 Geomagnetic Storm",
+        "authors": [
+          "Jianhui He",
+          "Elvira Astafyeva",
+          "Xinan Yue",
+          "Nicholas M. Pedatella",
+          "Dong Lin",
+          "Timothy J. Fuller\u2010Rowell",
+          "Mariangel Fedrizzi",
+          "Mihail Codrescu",
+          "Eelco Doornbos",
+          "Christian Siemes",
+          "Sean Bruinsma",
+          "Frederic Pitout",
+          "Adam Kubaryk"
+        ],
+        "year": 2023,
+        "container": "Space Weather",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2023sw003521",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 22,
+        "reference_count": 73,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 21
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2023sw003521",
+      "retrieved_utc": "2026-12-16T23:02:31Z",
+      "status_checked_utc": "2026-12-16T23:02:31Z",
+      "response_sha256": "28e2630e1327b96852b90a9deeff3a10463a5d64a2f60769d025bdcc5d8fbe89"
+    },
+    "doi:10.1029/2020sw002641": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020sw002641",
+      "returned_id": "10.1029/2020sw002641",
+      "doi": "10.1029/2020sw002641",
+      "title": "The Geomagnetic <i>Kp</i> Index and Derived Indices of Geomagnetic Activity",
+      "authors": [
+        "J. Matzka",
+        "C. Stolle",
+        "Y. Yamazaki",
+        "O. Bronkalla",
+        "A. Morschhauser"
+      ],
+      "years": [
+        2021
+      ],
+      "year": 2021,
+      "crossref_record": {
+        "doi": "10.1029/2020sw002641",
+        "title": "The Geomagnetic <i>Kp</i> Index and Derived Indices of Geomagnetic Activity",
+        "authors": [
+          "J. Matzka",
+          "C. Stolle",
+          "Y. Yamazaki",
+          "O. Bronkalla",
+          "A. Morschhauser"
+        ],
+        "year": 2021,
+        "container": "Space Weather",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2020sw002641",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 487,
+        "reference_count": 101,
+        "licenses": [
+          {
+            "url": "http://creativecommons.org/licenses/by/4.0/",
+            "content_version": "vor",
+            "delay_in_days": 6
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020sw002641",
+      "retrieved_utc": "2026-12-16T23:02:32Z",
+      "status_checked_utc": "2026-12-16T23:02:32Z",
+      "response_sha256": "716791d0ad233f141caf26092dccd98d6a758b9b329d496d186578222018741c"
+    },
+    "doi:10.1029/2002ja009430": {
+      "resolution": "FOUND",
+      "provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2002ja009430",
+      "returned_id": "10.1029/2002ja009430",
+      "doi": "10.1029/2002ja009430",
+      "title": "NRLMSISE\u201000 empirical model of the atmosphere: Statistical comparisons and scientific issues",
+      "authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "years": [
+        2002,
+        2003
+      ],
+      "year": 2002,
+      "crossref_record": {
+        "doi": "10.1029/2002ja009430",
+        "title": "NRLMSISE\u201000 empirical model of the atmosphere: Statistical comparisons and scientific issues",
+        "authors": [
+          "J. M. Picone",
+          "A. E. Hedin",
+          "D. P. Drob",
+          "A. C. Aikin"
+        ],
+        "year": 2002,
+        "container": "Journal of Geophysical Research: Space Physics",
+        "publisher": "American Geophysical Union (AGU)",
+        "url": "https://doi.org/10.1029/2002ja009430",
+        "verdict": "METADATA_ONLY",
+        "work_type": "journal-article",
+        "is_referenced_by_count": 3041,
+        "reference_count": 36,
+        "licenses": [
+          {
+            "url": "http://onlinelibrary.wiley.com/termsAndConditions#vor",
+            "content_version": "vor",
+            "delay_in_days": 23
+          }
+        ]
+      },
+      "source_url": "https://api.crossref.org/works/10.1029%2F2002ja009430",
+      "retrieved_utc": "2026-12-16T23:02:33Z",
+      "status_checked_utc": "2026-12-16T23:02:33Z",
+      "response_sha256": "b119049c3d5265efd96b50e96e87eec813300436e7b0df48cdbc8c124810bffd"
+    },
+    "arxiv:2406.08342v1": {
+      "resolution": "FOUND",
+      "provider": "arxiv",
+      "queried_id": "2406.08342v1",
+      "returned_id": "2406.08342v1",
+      "arxiv_id": "2406.08342v1",
+      "doi": "10.1117/12.3060506",
+      "title": "Doing Battle with the Sun: Lessons From LEO and Operating a Satellite Constellation in the Elevated Atmospheric Drag Environment of Solar Cycle 25",
+      "authors": [
+        "W. Scott Shambaugh"
+      ],
+      "years": [
+        2024
+      ],
+      "year": 2024,
+      "source_url": "https://export.arxiv.org/api/query?id_list=2406.08342v1",
+      "retrieved_utc": "2026-12-16T23:02:34Z",
+      "status_checked_utc": "2026-12-16T23:02:34Z",
+      "response_sha256": "4e8419d051f9924db8bbc32022d0e46dc2a69b91b6114d78f58ab1aba3991233"
+    }
+  },
+  "entries": [
+    {
+      "key": "allen1974",
+      "source_path": "main.tex",
+      "line": 337,
+      "doi": "10.1080/00401706.1974.10489157",
+      "arxiv_id": null,
+      "printed_authors": [
+        "David M. Allen"
+      ],
+      "printed_year": 1974,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1080/00401706.1974.10489157",
+      "returned_id": "10.1080/00401706.1974.10489157",
+      "source_url": "https://api.crossref.org/works/10.1080%2F00401706.1974.10489157",
+      "retrieved_utc": "2026-12-16T23:02:25Z",
+      "status_checked_utc": "2026-12-16T23:02:25Z",
+      "canonical_authors": [
+        "David M. Allen"
+      ],
+      "canonical_year": 1974,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "bellman1970",
+      "source_path": "main.tex",
+      "line": 344,
+      "doi": "10.1016/0025-5564(70)90132-x",
+      "arxiv_id": null,
+      "printed_authors": [
+        "R. Bellman",
+        "K. J. Astrom"
+      ],
+      "printed_year": 1970,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1016/0025-5564(70)90132-x",
+      "returned_id": "10.1016/0025-5564(70)90132-x",
+      "source_url": "https://api.crossref.org/works/10.1016%2F0025-5564%2870%2990132-x",
+      "retrieved_utc": "2026-12-16T23:02:25Z",
+      "status_checked_utc": "2026-12-16T23:02:25Z",
+      "canonical_authors": [
+        "R. Bellman",
+        "K.J. \u00c5str\u00f6m"
+      ],
+      "canonical_year": 1970,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "celestrak",
+      "source_path": "main.tex",
+      "line": 351,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "CelesTrak"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "celestrak_portal",
+      "registration_agency": null,
+      "queried_id": "https://celestrak.org/satcat/records.php?INTDES=2022-010&FORMAT=json",
+      "returned_id": "celestrak.org (SATCAT 2022-010 & SW-Last5Years.csv)",
+      "source_url": "https://celestrak.org/",
+      "retrieved_utc": "2026-12-16T22:57:20Z",
+      "status_checked_utc": "2026-12-16T22:57:20Z",
+      "canonical_authors": [
+        "CelesTrak"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "emmert2021",
+      "source_path": "main.tex",
+      "line": 356,
+      "doi": "10.1029/2020ea001321",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones Jr.",
+        "M. G. Mlynczak"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020ea001321",
+      "returned_id": "10.1029/2020ea001321",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020ea001321",
+      "retrieved_utc": "2026-12-16T23:02:26Z",
+      "status_checked_utc": "2026-12-16T23:02:26Z",
+      "canonical_authors": [
+        "J. T. Emmert",
+        "D. P. Drob",
+        "J. M. Picone",
+        "D. E. Siskind",
+        "M. Jones",
+        "M. G. Mlynczak",
+        "P. F. Bernath",
+        "X. Chu",
+        "E. Doornbos",
+        "B. Funke",
+        "L. P. Goncharenko",
+        "M. E. Hervig",
+        "M. J. Schwartz",
+        "P. E. Sheese",
+        "F. Vargas",
+        "B. P. Williams",
+        "T. Yuan"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "emmert2022",
+      "source_path": "main.tex",
+      "line": 365,
+      "doi": "10.1029/2022ja030896",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. T. Emmert",
+        "M. Jones Jr.",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. Perot"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022ja030896",
+      "returned_id": "10.1029/2022ja030896",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022ja030896",
+      "retrieved_utc": "2026-12-16T23:02:27Z",
+      "status_checked_utc": "2026-12-16T23:02:27Z",
+      "canonical_authors": [
+        "J. T. Emmert",
+        "M. Jones",
+        "D. E. Siskind",
+        "D. P. Drob",
+        "J. M. Picone",
+        "M. H. Stevens",
+        "S. M. Bailey",
+        "S. Bender",
+        "P. F. Bernath",
+        "B. Funke",
+        "M. E. Hervig",
+        "K. P\u00e9rot"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "fang2022",
+      "source_path": "main.tex",
+      "line": 375,
+      "doi": "10.1029/2022sw003193",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Tzu-Wei Fang",
+        "Adam Kubaryk",
+        "David Goldstein",
+        "Zhuxiao Li",
+        "Tim Fuller-Rowell",
+        "George Millward",
+        "Howard J. Singer",
+        "Robert Steenburgh",
+        "Solomon Westerman",
+        "Erik Babcock"
+      ],
+      "printed_year": 2022,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2022sw003193",
+      "returned_id": "10.1029/2022sw003193",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2022sw003193",
+      "retrieved_utc": "2026-12-16T23:02:28Z",
+      "status_checked_utc": "2026-12-16T23:02:28Z",
+      "canonical_authors": [
+        "Tzu\u2010Wei Fang",
+        "Adam Kubaryk",
+        "David Goldstein",
+        "Zhuxiao Li",
+        "Tim Fuller\u2010Rowell",
+        "George Millward",
+        "Howard J. Singer",
+        "Robert Steenburgh",
+        "Solomon Westerman",
+        "Erik Babcock"
+      ],
+      "canonical_year": 2022,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "gfzkp",
+      "source_path": "main.tex",
+      "line": 385,
+      "doi": null,
+      "arxiv_id": null,
+      "printed_authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "printed_year": 2026,
+      "canonical_provider": "gfz_potsdam_portal",
+      "registration_agency": null,
+      "queried_id": "https://kp.gfz.de/",
+      "returned_id": "kp.gfz.de",
+      "source_url": "https://kp.gfz.de/",
+      "retrieved_utc": "2026-12-16T22:57:20Z",
+      "status_checked_utc": "2026-12-16T22:57:20Z",
+      "canonical_authors": [
+        "GFZ German Research Centre for Geosciences"
+      ],
+      "canonical_year": 2026,
+      "status": "VERIFIED_NON_DOI_RECORD",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "guarnieri2023v1",
+      "source_path": "main.tex",
+      "line": 390,
+      "doi": null,
+      "arxiv_id": "2307.02923v1",
+      "printed_authors": [
+        "Fernando L. Guarnieri",
+        "Bruce T. Tsurutani",
+        "Rajkumar Hajra",
+        "Ezequiel Echer",
+        "Gurbax S. Lakhina"
+      ],
+      "printed_year": 2023,
+      "canonical_provider": "arxiv",
+      "registration_agency": null,
+      "queried_id": "2307.02923v1",
+      "returned_id": "2307.02923v1",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2307.02923v1",
+      "retrieved_utc": "2026-12-16T23:02:29Z",
+      "status_checked_utc": "2026-12-16T23:02:29Z",
+      "canonical_authors": [
+        "Fernando L. Guarnieri",
+        "Bruce T. Tsurutani",
+        "Rajkumar Hajra",
+        "Ezequiel Echer",
+        "Gurbax S. Lakhina"
+      ],
+      "canonical_year": 2023,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "guarnieri2025",
+      "source_path": "main.tex",
+      "line": 396,
+      "doi": "10.5194/npg-32-75-2025",
+      "arxiv_id": null,
+      "printed_authors": [
+        "F. L. Guarnieri",
+        "B. T. Tsurutani",
+        "R. Hajra",
+        "E. Echer",
+        "G. S. Lakhina"
+      ],
+      "printed_year": 2025,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.5194/npg-32-75-2025",
+      "returned_id": "10.5194/npg-32-75-2025",
+      "source_url": "https://api.crossref.org/works/10.5194%2Fnpg-32-75-2025",
+      "retrieved_utc": "2026-12-16T23:02:30Z",
+      "status_checked_utc": "2026-12-16T23:02:30Z",
+      "canonical_authors": [
+        "Fernando L. Guarnieri",
+        "Bruce T. Tsurutani",
+        "Rajkumar Hajra",
+        "Ezequiel Echer",
+        "Gurbax S. Lakhina"
+      ],
+      "canonical_year": 2025,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "he2023",
+      "source_path": "main.tex",
+      "line": 403,
+      "doi": "10.1029/2023sw003521",
+      "arxiv_id": null,
+      "printed_authors": [
+        "Jianhui He",
+        "Elvira Astafyeva",
+        "Xinan Yue",
+        "Nicholas M. Pedatella",
+        "Dong Lin",
+        "Timothy J. Fuller-Rowell",
+        "Mariangel Fedrizzi",
+        "Mihail Codrescu",
+        "Eelco Doornbos",
+        "Christian Siemes",
+        "Sean Bruinsma",
+        "Frederic Pitout",
+        "Adam Kubaryk"
+      ],
+      "printed_year": 2023,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2023sw003521",
+      "returned_id": "10.1029/2023sw003521",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2023sw003521",
+      "retrieved_utc": "2026-12-16T23:02:31Z",
+      "status_checked_utc": "2026-12-16T23:02:31Z",
+      "canonical_authors": [
+        "Jianhui He",
+        "Elvira Astafyeva",
+        "Xinan Yue",
+        "Nicholas M. Pedatella",
+        "Dong Lin",
+        "Timothy J. Fuller\u2010Rowell",
+        "Mariangel Fedrizzi",
+        "Mihail Codrescu",
+        "Eelco Doornbos",
+        "Christian Siemes",
+        "Sean Bruinsma",
+        "Frederic Pitout",
+        "Adam Kubaryk"
+      ],
+      "canonical_year": 2023,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "matzka2021",
+      "source_path": "main.tex",
+      "line": 413,
+      "doi": "10.1029/2020sw002641",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. Matzka",
+        "C. Stolle",
+        "Y. Yamazaki",
+        "O. Bronkalla",
+        "A. Morschhauser"
+      ],
+      "printed_year": 2021,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2020sw002641",
+      "returned_id": "10.1029/2020sw002641",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2020sw002641",
+      "retrieved_utc": "2026-12-16T23:02:32Z",
+      "status_checked_utc": "2026-12-16T23:02:32Z",
+      "canonical_authors": [
+        "J. Matzka",
+        "C. Stolle",
+        "Y. Yamazaki",
+        "O. Bronkalla",
+        "A. Morschhauser"
+      ],
+      "canonical_year": 2021,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "picone2002",
+      "source_path": "main.tex",
+      "line": 421,
+      "doi": "10.1029/2002ja009430",
+      "arxiv_id": null,
+      "printed_authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "printed_year": 2002,
+      "canonical_provider": "crossref",
+      "registration_agency": "crossref",
+      "queried_id": "10.1029/2002ja009430",
+      "returned_id": "10.1029/2002ja009430",
+      "source_url": "https://api.crossref.org/works/10.1029%2F2002ja009430",
+      "retrieved_utc": "2026-12-16T23:02:33Z",
+      "status_checked_utc": "2026-12-16T23:02:33Z",
+      "canonical_authors": [
+        "J. M. Picone",
+        "A. E. Hedin",
+        "D. P. Drob",
+        "A. C. Aikin"
+      ],
+      "canonical_year": 2002,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "key": "shambaugh2024",
+      "source_path": "main.tex",
+      "line": 429,
+      "doi": null,
+      "arxiv_id": "2406.08342v1",
+      "printed_authors": [
+        "W. Scott Shambaugh"
+      ],
+      "printed_year": 2024,
+      "canonical_provider": "arxiv",
+      "registration_agency": null,
+      "queried_id": "2406.08342v1",
+      "returned_id": "2406.08342v1",
+      "source_url": "https://export.arxiv.org/api/query?id_list=2406.08342v1",
+      "retrieved_utc": "2026-12-16T23:02:34Z",
+      "status_checked_utc": "2026-12-16T23:02:34Z",
+      "canonical_authors": [
+        "W. Scott Shambaugh"
+      ],
+      "canonical_year": 2024,
+      "status": "VERIFIED",
+      "errors": [],
+      "warnings": []
+    }
+  ],
+  "findings": [],
+  "warnings": []
+}
